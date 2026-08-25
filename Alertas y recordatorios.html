@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BoviGestf</title>
+
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <!-- Tu CSS -->
+  <link rel="stylesheet" href="css/Alertas y recordatorios.css"/>
+</head>
+<body>
+ <header>
+
+ <nav class="navbar navbar-expand-lg ">
+  <div class="container-fluid ">
+
+    <a class="navbar-brand" >
+      <img src="img/LogoAgrocontrol.png" alt="Bootstrap" width="100" height="100">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+         <li class="nav-item">
+          <a class="nav-link" href="contenidoPrincipal.html" > Inicio </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Vacas
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="Jersey.html">Jersey</a></li>
+            <li><hr class="dropdown-divider" ></li>
+            <li><a class="dropdown-item" href="Girolando.html">Girolando</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="Gyr.html">Gyr</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="simmental.html">Simmental</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="Medicamentos.html">Medicamentos</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="#">Insumos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="enfermedades.html">Enfermedades</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="Alertas y recordatorios.html" > Recordatorios </a>
+        </li>
+
+         <li class="nav-item">
+          <a class="nav-link" href="control.html" > Control </a>
+        </li>
+
+        <li class="nav-item">
+              <a class="nav-link" href="Costos.html">Costos</a>
+            </li>
+ 
+
+        <li class="nav-item">
+          <a class="nav-link" href="Perfilusuario.html" > Perfil </a>
+        </li>
+
+      </ul>
+
+      <!-- 📱 BOTÓN DESCARGAR APP (Alineado a la derecha) -->
+      <div class="ms-auto">
+        <button class="btn-descargar-app" data-bs-toggle="modal" data-bs-target="#modalQR">
+          <span class="download-icon">📱</span>
+          <span class="download-text">Descargar App</span>
+        </button>
+      </div>
+       
+    </div>
+  </div>
+ </nav>
+  </header>
+
+<main class="container py-5">
+
+  <h2 class="mb-4 text-center fw-bold">📋 Mis Recordatorios</h2>
+
+  <!-- SECCIÓN DE FILTROS -->
+  <div class="filters-section">
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="filter-label">🔍 Filtrar por Prioridad</label>
+        <select id="filtroPrioridad" class="form-select">
+          <option value="all">📌 Mostrar todos los recordatorios</option>
+          <option value="high">🔴 Solo prioridad Alta</option>
+          <option value="medium">🟡 Solo prioridad Media</option>
+          <option value="low">🟢 Solo prioridad Baja</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR TARJETAS -->
+  <div id="contenedorRecordatorios" class="row g-4">
+    <!-- Aqui se generan las tarjetas -->
+  </div>
+
+</main>
+
+<!-- MODAL DE CONFIRMACIÓN -->
+<div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="modalEliminarLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" id="modalHeader">
+        <h5 class="modal-title" id="modalEliminarLabel">Confirmar Eliminación</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2"><strong>¿Estás seguro de que deseas eliminar este recordatorio?</strong></p>
+        <p class="mb-3" id="modalRecordatorioNombre" style="font-size: 1.1rem; color: #1e7e34; font-weight: 600;"></p>
+        <p class="mb-0" style="color: #d32f2f; font-weight: 500;">⚠️ Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-modal-cancel flex-fill" data-bs-dismiss="modal">
+           Cancelar
+        </button>
+        <button type="button" class="btn btn-modal-confirm flex-fill" id="btnConfirmarEliminar">
+           Sí, Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL QR CODE -->
+<div class="modal fade" id="modalQR" tabindex="-1" aria-labelledby="modalQRLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-qr">
+      <div class="modal-header border-0">
+        <h5 class="modal-title w-100 text-center" id="modalQRLabel">
+          📱 Descarga la App BoviGestf
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center p-4">
+        <p class="mb-4">Escanea el código QR con tu dispositivo móvil</p>
+        
+        <div class="qr-container">
+         <img id="qr-code-img" src="" alt="QR Code" class="qr-image">
+          
+        </div>
+
+        <div class="download-info mt-4">
+          <div class="info-badge">
+            <span class="badge-icon">🤖</span>
+            <span class="badge-text">Android APK</span>
+          </div>
+          <p class="text-muted small mt-3 mb-0">
+            O descarga directamente desde tu móvil:
+          </p>
+          <!-- BOTÓN DE DESCARGA DIRECTA -->
+          <a id="btn-download-apk" href="#" class="btn btn-download-direct mt-2">
+            <span>⬇️</span> Descargar APK
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+import { getFirestore, collection, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAzonIFbhlOnnIs9xG9Lb4uBJHLrhCi3qU",
+  authDomain: "web-y-movil-agroncontrol.firebaseapp.com",
+  projectId: "web-y-movil-agroncontrol",
+  storageBucket: "web-y-movil-agroncontrol.firebasestorage.app",
+  messagingSenderId: "180502593551",
+  appId: "1:180502593551:web:f4ae5111ac99ec70fa237a",
+  measurementId: "G-BJ9G9WSKNY"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const container = document.getElementById("contenedorRecordatorios");
+
+let recordatorios = [];
+let recordatorioAEliminar = null;
+let modalEliminar = null;
+
+// 🟢 Carga de recordatorios
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    container.innerHTML = `<p class="text-muted">Debes iniciar sesión para ver tus recordatorios.</p>`;
+    return;
+  }
+
+  const colRef = collection(db, "users", user.uid, "reminders");
+
+  onSnapshot(colRef, (snapshot) => {
+    recordatorios = [];
+
+    snapshot.forEach(docSnap => {
+      recordatorios.push({ id: docSnap.id, ...docSnap.data() });
+    });
+
+    renderTodos();
+  });
+});
+
+// Inicializar modal
+document.addEventListener('DOMContentLoaded', () => {
+  modalEliminar = new bootstrap.Modal(document.getElementById('modalEliminar'));
+});
+
+// ----------------------------------------------------------------
+// 🔥 RENDERIZAR TODOS LOS RECORDATORIOS CON FILTRO
+// ----------------------------------------------------------------
+function renderTodos() {
+  const filtro = document.getElementById("filtroPrioridad").value;
+  
+  container.innerHTML = "";
+
+  if (recordatorios.length === 0) {
+    container.innerHTML = `<div class="col-12"><p class="text-muted">No tienes recordatorios programados.</p></div>`;
+    return;
+  }
+
+  // Filtrar por prioridad
+  let listaFiltrada = [...recordatorios];
+  if (filtro !== "all") {
+    listaFiltrada = listaFiltrada.filter(item => item.priority === filtro);
+  }
+
+  // Ordenar por fecha (próximos primero)
+  listaFiltrada.sort((a, b) => {
+    const fa = a.dateTime?.toDate() ?? new Date(0);
+    const fb = b.dateTime?.toDate() ?? new Date(0);
+    return fa - fb;
+  });
+
+  if (listaFiltrada.length === 0) {
+    container.innerHTML = `<div class="col-12"><p class="text-muted">No se encontraron recordatorios con este filtro.</p></div>`;
+    return;
+  }
+
+  listaFiltrada.forEach(item => renderCard(item));
+}
+
+// Escuchar cambios en el filtro
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById("filtroPrioridad").addEventListener("change", renderTodos);
+});
+
+// ----------------------------------------------------------------
+// 🟢 RENDER DE CADA TARJETA
+// ----------------------------------------------------------------
+function renderCard(data) {
+  const fecha = data.dateTime?.toDate();
+  const ahora = new Date();
+  const estaVencido = fecha && fecha < ahora;
+  
+  const fechaFormateada = fecha ? fecha.toLocaleString('es-ES', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  }) : "Sin fecha programada";
+
+  const card = document.createElement("div");
+  card.classList.add("col-12", "col-md-6", "col-lg-4");
+
+  // Determinar clase y badge de prioridad
+  const priorityClass = 
+    data.priority === "high" ? "card-priority-high" :
+    data.priority === "medium" ? "card-priority-medium" : "card-priority-low";
+
+  const badgeClass = 
+    data.priority === "high" ? "badge-high" :
+    data.priority === "medium" ? "badge-medium" : "badge-low";
+
+  const btnClass = 
+    data.priority === "high" ? "btn-danger-high" :
+    data.priority === "medium" ? "btn-danger-medium" : "btn-danger-low";
+
+  const priorityText = 
+    data.priority === "high" ? "🔴 Alta" :
+    data.priority === "medium" ? "🟡 Media" : "🟢 Baja";
+
+  card.innerHTML = `
+    <div class="card shadow-lg ${priorityClass} ${estaVencido ? 'card-vencida' : ''}">
+      ${estaVencido ? '<div class="badge-vencido">⏰ VENCIDO</div>' : ''}
+      <div class="card-body">
+        <h5 class="card-title">${data.title}</h5>
+        <p class="card-text">${data.description || "Sin descripción adicional"}</p>
+
+        <p class="mb-3">
+          <span class="fecha-icon">📅</span>
+          <strong>Fecha:</strong><br>
+          <span style="font-size: 1.05rem; margin-left: 32px;">${fechaFormateada}</span>
+        </p>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="badge ${badgeClass}">${priorityText}</span>
+        </div>
+
+        <button class="btn ${btnClass} w-100 btnEliminar" data-id="${data.id}" data-title="${data.title}" data-priority="${data.priority}">
+          🗑️ Eliminar
+        </button>
+      </div>
+    </div>
+  `;
+
+  container.appendChild(card);
+
+  // 🗑️ ABRIR MODAL DE CONFIRMACIÓN
+  card.querySelector(".btnEliminar").addEventListener("click", (e) => {
+    const id = e.currentTarget.getAttribute("data-id");
+    const title = e.currentTarget.getAttribute("data-title");
+    const priority = e.currentTarget.getAttribute("data-priority");
+
+    recordatorioAEliminar = id;
+
+    // Cambiar color del header del modal según prioridad
+    const modalHeader = document.getElementById("modalHeader");
+    modalHeader.className = "modal-header";
+    
+    if (priority === "high") {
+      modalHeader.classList.add("modal-header-high");
+    } else if (priority === "medium") {
+      modalHeader.classList.add("modal-header-medium");
+    } else {
+      modalHeader.classList.add("modal-header-low");
+    }
+
+    // Cambiar color del botón confirmar según prioridad
+    const btnConfirmar = document.getElementById("btnConfirmarEliminar");
+    btnConfirmar.className = "btn btn-modal-confirm flex-fill";
+    
+    if (priority === "high") {
+      btnConfirmar.classList.add("btn-danger-high");
+    } else if (priority === "medium") {
+      btnConfirmar.classList.add("btn-danger-medium");
+    } else {
+      btnConfirmar.classList.add("btn-danger-low");
+    }
+
+    // Mostrar nombre del recordatorio
+    document.getElementById("modalRecordatorioNombre").innerText = `"${title}"`;
+
+    // Mostrar modal
+    if (!modalEliminar) {
+      modalEliminar = new bootstrap.Modal(document.getElementById('modalEliminar'));
+    }
+    modalEliminar.show();
+  });
+}
+
+// ----------------------------------------------------------------
+// 🟥 CONFIRMAR ELIMINACIÓN
+// ----------------------------------------------------------------
+document.getElementById("btnConfirmarEliminar").addEventListener("click", async () => {
+  if (!recordatorioAEliminar) return;
+  
+  try {
+    await deleteDoc(doc(db, "users", auth.currentUser.uid, "reminders", recordatorioAEliminar));
+    modalEliminar.hide();
+    recordatorioAEliminar = null;
+  } catch (error) {
+    console.error("Error al eliminar:", error);
+    alert("Hubo un error al eliminar el recordatorio.");
+  }
+});
+
+
+   // 🔗 CONFIGURA TU ENLACE AQUÍ
+  const APK_URL = "https://drive.google.com/file/d/1AzI0q8QNbPIYP10eewEgUaiu184At9aA/view?usp=drive_link";
+  
+  // Actualizar botón de descarga
+  document.getElementById('btn-download-apk').href = APK_URL;
+  
+  // Generar QR dinámicamente
+  const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(APK_URL)}`;
+  document.getElementById('qr-code-img').src = qrApiUrl;
+
+
+</script>
+
+
+</body>
+</html>

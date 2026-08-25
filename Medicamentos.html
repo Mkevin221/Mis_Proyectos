@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoviGestf</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/Medicamentos.css">
+
+</head>
+<body>
+ <header>
+
+ <nav class="navbar navbar-expand-lg ">
+  <div class="container-fluid ">
+
+    <a class="navbar-brand" >
+      <img src="img/LogoAgrocontrol.png" alt="Bootstrap" width="100" height="100">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+         <li class="nav-item">
+          <a class="nav-link" href="contenidoPrincipal.html" > Inicio </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Vacas
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="Jersey.html">Jersey</a></li>
+            <li><hr class="dropdown-divider" ></li>
+            <li><a class="dropdown-item" href="Girolando.html">Girolando</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="Gyr.html">Gyr</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="simmental.html">Simmental</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="Medicamentos.html">Medicamentos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="insumos.html">Insumos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="enfermedades.html">Enfermedades</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="Alertas y recordatorios.html" >Recordatorios </a>
+        </li>
+
+         <li class="nav-item">
+          <a class="nav-link" href="control.html" > Control </a>
+        </li>
+
+        <li class="nav-item">
+              <a class="nav-link" href="Costos.html">Costos</a>
+            </li>
+ 
+
+        <li class="nav-item">
+          <a class="nav-link" href="Perfilusuario.html" > Perfil </a>
+        </li>
+        
+      </ul>
+
+      <!-- 📱 BOTÓN DESCARGAR APP (Alineado a la derecha) -->
+      <div class="ms-auto">
+        <button class="btn-descargar-app" data-bs-toggle="modal" data-bs-target="#modalQR">
+          <span class="download-icon">📱</span>
+          <span class="download-text">Descargar App</span>
+        </button>
+      </div>
+      
+    </div>
+  </div>
+ </nav>
+  </header>
+
+<main class="medicamentos-section">
+        <div class="container">
+            <h1 class="section-title">Medicamentos Generales para Bovinos</h1>
+            <p class="section-subtitle">Encuentra los medicamentos adecuados para el cuidado de tu ganado</p>
+
+            <!-- Barra de búsqueda -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Buscar medicamento por nombre o categoría...">
+                    <button class="search-clear" id="clearSearch" style="display: none;">✕</button>
+                </div>
+                <div id="searchResults" class="search-results" style="display: none;"></div>
+            </div>
+
+<!-- Carrusel de Medicamentos Inyectables -->
+<div class="carousel-container">
+    <div class="carousel-header">
+        <div class="carousel-icon">💉</div>
+        <h3>Medicamentos Inyectables</h3>
+    </div>
+
+    <div id="carouselInyectables" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+            <!-- ITEM 1 -->
+            <div class="carousel-item active">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/OxitetraciclinaLA.png" class="med-card-img" alt="Oxitetraciclina">
+                            <span class="med-card-category">Antibiótico</span>
+                            <h4 class="med-card-title">Oxitetraciclina LA</h4>
+                            <p class="med-card-desc">Antibiótico de amplio espectro para infecciones bacterianas.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed1">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/Ivermectina.webp" class="med-card-img" alt="Ivermectina">
+                            <span class="med-card-category">Antiparasitario</span>
+                            <h4 class="med-card-title">Ivermectina 1%</h4>
+                            <p class="med-card-desc">Tratamiento contra parásitos internos y externos.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed2">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/complejo_b.png" class="med-card-img" alt="Complejo B">
+                            <span class="med-card-category">Vitamínico</span>
+                            <h4 class="med-card-title">Complejo B</h4>
+                            <p class="med-card-desc">Suplemento vitamínico.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed3">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/meloxicam.png" class="med-card-img" alt="Meloxicam">
+                            <span class="med-card-category">Antiinflamatorio</span>
+                            <h4 class="med-card-title">Meloxicam 2%</h4>
+                            <p class="med-card-desc">Antiinflamatorio no esteroideo para dolor y fiebre.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed4">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/dexametasona.png" class="med-card-img" alt="Dexametasona">
+                            <span class="med-card-category">Corticosteroide</span>
+                            <h4 class="med-card-title">Dexametasona 2mg</h4>
+                            <p class="med-card-desc">Corticosteroide para procesos inflamatorios y alérgicos.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed5">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/SelenioVitaminaE.png" class="med-card-img" alt="Selenio">
+                            <span class="med-card-category">Vitamínico</span>
+                            <h4 class="med-card-title">Selenio</h4>
+                            <p class="med-card-desc">Suplemento vitamínico-mineral.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed11">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 3 -->
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/VacunaClostridial.png" class="med-card-img" alt="clostridial">
+                            <span class="med-card-category">Prevención</span>
+                            <h4 class="med-card-title">Vacuna Clostridial</h4>
+                            <p class="med-card-desc">Vacuna preventiva.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed12">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/enrofloxacina.png" class="med-card-img" alt="enrofloxacina">
+                            <span class="med-card-category">Antibiótico</span>
+                            <h4 class="med-card-title">Enrofloxacina</h4>
+                            <p class="med-card-desc">Antibiótico de amplio espectro.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed13">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/flunixin_meglumine.png" class="med-card-img" alt="flunixin_meglumine">
+                            <span class="med-card-category">Antiinflamatorio</span>
+                            <h4 class="med-card-title">Flunixin Meglumine</h4>
+                            <p class="med-card-desc">Antiinflamatorio no esteroideo.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed14">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 4 -->
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/sulfadoxina_trimethoprim.png" class="med-card-img" alt="sulfadoxina_trimethoprim">
+                            <span class="med-card-category">Antibiótico</span>
+                            <h4 class="med-card-title">Sulfadoxina + Trimetoprima</h4>
+                            <p class="med-card-desc">Combinación antibacteriana.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed15">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/vacuna_aftosa.png" class="med-card-img" alt="aftosa">
+                            <span class="med-card-category">Vacuna obligatoria</span>
+                            <h4 class="med-card-title">Vacuna contra Fiebre Aftosa</h4>
+                            <p class="med-card-desc">Vacuna obligatoria en la mayoría de países.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed16">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/vacuna_brucelosis.png" class="med-card-img" alt="Brucelosis">
+                            <span class="med-card-category">Prevención</span>
+                            <h4 class="med-card-title">Vacuna contra Brucelosis</h4>
+                            <p class="med-card-desc">Vacuna para prevenir la brucelosis bovina.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed17">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 5 -->
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/cobre.png" class="med-card-img" alt="cobre">
+                            <span class="med-card-category">Suplemento</span>
+                            <h4 class="med-card-title">Cobre</h4>
+                            <p class="med-card-desc">Suplemento mineral que mejora la pigmentación.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed18">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/hierro_dextrano.png" class="med-card-img" alt="Hierro">
+                            <span class="med-card-category">Suplemento</span>
+                            <h4 class="med-card-title">Hierro Dextrano</h4>
+                            <p class="med-card-desc">Suplemento de hierro.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed19">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/ketoprofeno.png" class="med-card-img" alt="ketoprofeno">
+                            <span class="med-card-category">Antiinflamatorio</span>
+                            <h4 class="med-card-title">Ketoprofeno</h4>
+                            <p class="med-card-desc">Antiinflamatorio no esteroideo.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed20">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 6 -->
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/penicilina_estreptomicina.png" class="med-card-img" alt="penicilina">
+                            <span class="med-card-category">Antibiótico</span>
+                            <h4 class="med-card-title">Penicilina + Estreptomicina</h4>
+                            <p class="med-card-desc">Asociación antibiótica clásica efectiva contra bacterias.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed21">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/vitamina_ade.png" class="med-card-img" alt="vitamina">
+                            <span class="med-card-category">Suplemento</span>
+                            <h4 class="med-card-title">Vitamina A, D3 y E</h4>
+                            <p class="med-card-desc">Suplemento liposoluble.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed22">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/b12_fosforo.png" class="med-card-img" alt="b12">
+                            <span class="med-card-category">Estimulante metabólico</span>
+                            <h4 class="med-card-title">Complejo B12 + Fósforo</h4>
+                            <p class="med-card-desc">Estimulante metabólico que mejora apetito.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed23">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 7 -->
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/glucosa_50.png" class="med-card-img" alt="glucosa">
+                            <span class="med-card-category">Estimulante</span>
+                            <h4 class="med-card-title">Glucosa al 50%</h4>
+                            <p class="med-card-desc">Fuente de energía rápida.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMed24">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CONTROLES -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselInyectables" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselInyectables" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+</div>
+
+            <!-- Carrusel de Medicamentos Orales/Corporales -->
+<div class="carousel-container">
+    <div class="carousel-header">
+        <div class="carousel-icon">💊</div>
+        <h3>Medicamentos Orales y Corporales</h3>
+    </div>
+
+    <div id="carouselOrales" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+            <!-- ITEM 1 -->
+            <div class="carousel-item active">
+                <div class="row">
+
+                    <!-- Levamisol -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/LevamisolOral.png" class="med-card-img" alt="Levamisol">
+                            <span class="med-card-category">Antiparasitario Oral</span>
+                            <h4 class="med-card-title">Levamisol</h4>
+                            <p class="med-card-desc">Antihelmíntico eficaz contra nematodos gastrointestinales.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalLevamisol">Más información</button>
+                        </div>
+                    </div>
+
+                    <!-- Albendazol -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/albendazol.png" class="med-card-img" alt="Albendazol">
+                            <span class="med-card-category">Antiparasitario</span>
+                            <h4 class="med-card-title">Albendazol 10%</h4>
+                            <p class="med-card-desc">Desparasitante oral de amplio espectro.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalAlbendazol">Más información</button>
+                        </div>
+                    </div>
+
+                    <!-- Monensina -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/monensina.png" class="med-card-img" alt="Monensina">
+                            <span class="med-card-category">Aditivo Oral</span>
+                            <h4 class="med-card-title">Monensina</h4>
+                            <p class="med-card-desc">Mejora la eficiencia alimenticia y previene acidosis.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalMonensina">Más información</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="carousel-item">
+                <div class="row">
+
+                    <!-- Calcio Oral -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/CalcioGluconatoBorogluconato.png" class="med-card-img" alt="Calcio Oral">
+                            <span class="med-card-category">Suplemento Mineral</span>
+                            <h4 class="med-card-title">Calcio Oral</h4>
+                            <p class="med-card-desc">Suplemento para prevenir hipocalcemia periparto.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalCalcioOral">Más información</button>
+                        </div>
+                    </div>
+
+                    <!-- Teat Dips -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/TeatDips.png" class="med-card-img" alt="Teat Dips">
+                            <span class="med-card-category">Tópico</span>
+                            <h4 class="med-card-title">Teat Dips</h4>
+                            <p class="med-card-desc">Antiséptico post-ordeño para prevenir mastitis.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalTeatDips">Más información</button>
+                        </div>
+                    </div>
+
+                    <!-- Probióticos -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/ProbioticosPrebioticosOrales.png" class="med-card-img" alt="Probioticos">
+                            <span class="med-card-category">Suplemento Oral</span>
+                            <h4 class="med-card-title">Probióticos</h4>
+                            <p class="med-card-desc">Apoyo digestivo para flora ruminal.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalProbioticos">Más información</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ITEM 3 -->
+            <div class="carousel-item">
+                <div class="row">
+
+                    <!-- Fosfato Dicálcico -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/fosfato_dicalcico.png" class="med-card-img" alt="Fosfato">
+                            <span class="med-card-category">Suplemento Mineral</span>
+                            <h4 class="med-card-title">Fosfato Dicálcico</h4>
+                            <p class="med-card-desc">Fuente de fósforo y calcio para dieta bovina.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalFosfato">Más información</button>
+                        </div>
+                    </div>
+
+                    <!-- Antiparasitario Pour On -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/pour_on.png" class="med-card-img" alt="Pour-on">
+                            <span class="med-card-category">Antiparasitario Tópico</span>
+                            <h4 class="med-card-title">Antiparasitario Pour-On</h4>
+                            <p class="med-card-desc">Control de parásitos internos y externos.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalPourOn">Más información</button>
+                        </div>
+                    </div>
+
+                    <!-- Antiséptico Yodado -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/yodado.png" class="med-card-img" alt="Yodo">
+                            <span class="med-card-category">Desinfectante</span>
+                            <h4 class="med-card-title">Antiséptico Yodado</h4>
+                            <p class="med-card-desc">Desinfección de heridas y ombligos.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalYodo">Más información</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ITEM 4 -->
+            <div class="carousel-item">
+                <div class="row">
+
+                    <!-- Suero Rehidratante -->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/suero_oral.png" class="med-card-img" alt="Suero oral">
+                            <span class="med-card-category">Rehidratante Oral</span>
+                            <h4 class="med-card-title">Suero Rehidratante Oral</h4>
+                            <p class="med-card-desc">Para diarreas y deshidratación en terneros.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalSuero">Más información</button>
+                        </div>
+                    </div>
+
+                    <!-- Solución Salina-->
+                    <div class="col-md-4 mb-3">
+                        <div class="med-card">
+                            <img src="img/Solucion Salina.png" class="med-card-img" alt="Cloruro de Sodio">
+                            <span class="med-card-category">Rehidratante Oral</span>
+                            <h4 class="med-card-title">Cloruro de Sodio</h4>
+                            <p class="med-card-desc">Solución electrolítica usada para rehidratación.</p>
+                            <button class="btn-info-med" data-bs-toggle="modal" data-bs-target="#modalCloruroSodio">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselOrales" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselOrales" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+</div>
+    </main>
+
+
+    <!-- MODAL QR CODE -->
+<div class="modal fade" id="modalQR" tabindex="-1" aria-labelledby="modalQRLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-qr">
+      <div class="modal-header border-0">
+        <h5 class="modal-title w-100 text-center" id="modalQRLabel">
+          📱 Descarga la App BoviGestf
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center p-4">
+        <p class="mb-4">Escanea el código QR con tu dispositivo móvil</p>
+        
+        <!-- 👇 AQUÍ VA TU CÓDIGO QR -->
+        <div class="qr-container">
+         <img id="qr-code-img" src="" alt="QR Code" class="qr-image">
+        </div>
+
+        <div class="download-info mt-4">
+          <div class="info-badge">
+            <span class="badge-icon">🤖</span>
+            <span class="badge-text">Android APK</span>
+          </div>
+          <p class="text-muted small mt-3 mb-0">
+            O descarga directamente desde tu móvil:
+          </p>
+          <!-- BOTÓN DE DESCARGA DIRECTA -->
+          <a id="btn-download-apk" href="#" class="btn btn-download-direct mt-2">
+            <span>⬇️</span> Descargar APK
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- MODALES PARA CADA MEDICAMENTO -->
+    
+    <!-- Modal 1: Oxitetraciclina -->
+    <div class="modal fade" id="modalMed1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Oxitetraciclina LA</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="img/OxitetraciclinaLA.png" class="modal-med-img" alt="Oxitetraciclina">
+                    
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📋</div>
+                            Categoría
+                        </div>
+                        <div class="modal-section-content">
+                            <strong>Antibiótico de amplio espectro - Tetraciclina de acción prolongada</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📝</div>
+                            Descripción
+                        </div>
+                        <div class="modal-section-content">
+                            Antibiótico bacteriostático de amplio espectro efectivo contra bacterias Gram positivas y Gram negativas. La formulación LA (Larga Acción) proporciona niveles terapéuticos prolongados en sangre, reduciendo la frecuencia de aplicación.
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">⭐</div>
+                            Recomendaciones Principales
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                <strong>Aplicación:</strong> Pulverizar sobre el animal a 20-30 cm de distancia
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Frecuencia:</strong> Aplicar 1-2 veces al día o según necesidad
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Protección:</strong> Efecto repelente dura 4-6 horas
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">💡</div>
+                            Otras Recomendaciones
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                Aplicar especialmente en época de lluvias y calor
+                            </div>
+                            <div class="recomendacion-item">
+                                Evitar contacto con ojos y mucosas
+                            </div>
+                            <div class="recomendacion-item">
+                                Usar en áreas de ordeño, corrales y comederos
+                            </div>
+                            <div class="recomendacion-item">
+                                No tiene tiempo de retiro para leche ni carne
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Ivermectina -->
+    <div class="modal fade" id="modalMed2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ivermectina 1%</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="img/Ivermectina.webp" class="modal-med-img" alt="Ivermectina">
+                    
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📋</div>
+                            Categoría
+                        </div>
+                        <div class="modal-section-content">
+                            <strong>Antiparasitario de amplio espectro - Endectocida</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📝</div>
+                            Descripción
+                        </div>
+                        <div class="modal-section-content">
+                            Antiparasitario efectivo contra parásitos internos (nematodos gastrointestinales, pulmonares) y externos (garrapatas, piojos, moscas). Actúa paralizando el sistema nervioso de los parásitos.
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">⭐</div>
+                            Recomendaciones Principales
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                <strong>Dosis:</strong> 1 ml por cada 50 kg de peso vivo, vía subcutánea
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Tiempo de retiro:</strong> 35 días para carne, 28 días para leche
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Frecuencia:</strong> Repetir tratamiento cada 90 días o según necesidad
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">💡</div>
+                            Otras Recomendaciones
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                Aplicar preferentemente en el cuello, zona subcutánea
+                            </div>
+                            <div class="recomendacion-item">
+                                No aplicar en animales gestantes durante el primer tercio de gestación
+                            </div>
+                            <div class="recomendacion-item">
+                                Almacenar a temperatura ambiente, proteger de la luz directa
+                            </div>
+                            <div class="recomendacion-item">
+                                Combinar con rotación de potreros para mejor control parasitario
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Complejo ADE -->
+    <div class="modal fade" id="modalMed3" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Complejo B</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="img/complejo_b.png" class="modal-med-img" alt="Vitamina ADE">
+                    
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📋</div>
+                            Categoría
+                        </div>
+                        <div class="modal-section-content">
+                            <strong>Suplemento Vitamínico - Complejo vitamínico inyectable</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📝</div>
+                            Descripción
+                        </div>
+                        <div class="modal-section-content">
+                            Suplemento vitamínico que contiene vitaminas A, D3 y E. Mejora el sistema inmunológico, favorece el crecimiento, fortalece huesos y mejora la función reproductiva. Esencial en épocas de estrés o deficiencias nutricionales.
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">⭐</div>
+                            Recomendaciones Principales
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                <strong>Dosis:</strong> 5-10 ml por animal adulto, vía intramuscular
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Frecuencia:</strong> Aplicar cada 30-60 días según necesidad
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Indicado en:</strong> Gestación, lactancia, crecimiento, post-enfermedad
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">💡</div>
+                            Otras Recomendaciones
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                Especialmente importante en épocas de sequía o alimentación deficiente
+                            </div>
+                            <div class="recomendacion-item">
+                                Aplicar antes del parto para mejorar calidad del calostro
+                            </div>
+                            <div class="recomendacion-item">
+                                Almacenar en lugar fresco y oscuro, no refrigerar
+                            </div>
+                            <div class="recomendacion-item">
+                                No tiene tiempo de retiro para leche ni carne
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Meloxicam -->
+    <div class="modal fade" id="modalMed4" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Meloxicam 2%</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="img/meloxicam.png" class="modal-med-img" alt="Meloxicam">
+                    
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📋</div>
+                            Categoría
+                        </div>
+                        <div class="modal-section-content">
+                            <strong>Antiinflamatorio no esteroideo (AINE) - Analgésico y antipirético</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📝</div>
+                            Descripción
+                        </div>
+                        <div class="modal-section-content">
+                            Antiinflamatorio de acción prolongada efectivo para reducir dolor, inflamación y fiebre. Indicado en procesos inflamatorios agudos y crónicos, cirugías, mastitis, cojeras y problemas respiratorios.
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">⭐</div>
+                            Recomendaciones Principales
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                <strong>Dosis:</strong> 0.5 mg/kg (2.5 ml por 100 kg), vía subcutánea o intravenosa
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Duración:</strong> Dosis única, repetir a las 24 horas si es necesario
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Tiempo de retiro:</strong> 15 días para carne, 5 días para leche
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">💡</div>
+                            Otras Recomendaciones
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                Muy efectivo post-parto para reducir inflamación y dolor
+                            </div>
+                            <div class="recomendacion-item">
+                                No usar en animales deshidratados sin corregir primero
+                            </div>
+                            <div class="recomendacion-item">
+                                Puede combinarse con antibióticos en tratamientos
+                            </div>
+                            <div class="recomendacion-item">
+                                Evitar uso prolongado sin supervisión veterinaria
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Dexametasona -->
+    <div class="modal fade" id="modalMed5" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Dexametasona 2mg</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="img/dexametasona.png" class="modal-med-img" alt="Dexametasona">
+                    
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📋</div>
+                            Categoría
+                        </div>
+                        <div class="modal-section-content">
+                            <strong>Corticosteroide - Antiinflamatorio y antialérgico potente</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📝</div>
+                            Descripción
+                        </div>
+                        <div class="modal-section-content">
+                            Corticosteroide de alta potencia con acción antiinflamatoria, antialérgica e inmunosupresora. Indicado en shock, reacciones alérgicas severas, edemas, y como inductor de parto. Actúa rápidamente controlando procesos inflamatorios agudos.
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">⭐</div>
+                            Recomendaciones Principales
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                <strong>Dosis:</strong> 0.05-0.2 mg/kg, vía intramuscular o intravenosa
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Tiempo de retiro:</strong> 7 días para carne, no usar en lactancia
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Precaución:</strong> No usar en animales gestantes (excepto para inducir parto)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">💡</div>
+                            Otras Recomendaciones
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                Usar solo bajo supervisión veterinaria
+                            </div>
+                            <div class="recomendacion-item">
+                                No aplicar en animales con infecciones sin antibiótico concomitante
+                            </div>
+                            <div class="recomendacion-item">
+                                Puede inducir parto 48 horas después de aplicación
+                            </div>
+                            <div class="recomendacion-item">
+                                Evitar tratamientos prolongados por efectos secundarios
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Modal 11: Selenio -->
+    <div class="modal fade" id="modalMed11" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Selenio + Vitamina E (Inyectable)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/SelenioVitaminaE.png" class="modal-med-img" alt="Selenio + Vitamina E">
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Suplemento vitamínico-mineral</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Suplemento vitamínico-mineral que ayuda a prevenir miopatías,
+                        mejorar la función reproductiva y fortalecer la salud general en bovinos.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Verificar deficiencia de selenio en la zona antes de aplicar.
+                        </div>
+                        <div class="recomendacion-item">
+                            Dosificar según peso; evitar sobredosificación por riesgo de toxicidad.
+                        </div>
+                        <div class="recomendacion-item">
+                            Útil en manejo pre-parto y en animales con historial reproductivo o muscular comprometido.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Terneros: sí, especialmente en zonas con riesgo de deficiencia.
+                        </div>
+                        <div class="recomendacion-item">
+                            Vacas gestantes: sí, recomendado si hay deficiencia; mejora condición antes del parto.
+                        </div>
+                        <div class="recomendacion-item">
+                            Útil en momentos críticos: pre-parto, transición o animales con requerimientos especiales.
+                        </div>
+                        <div class="recomendacion-item">
+                            No aplicar de forma rutinaria a todo el rebaño sin diagnóstico previo.
+                        </div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+      <!-- Modal 12: Vacuna clostridial -->
+    <div class="modal fade" id="modalMed12" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vacuna Clostridial (CD-Tetanus)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/VacunaClostridial.png" class="modal-med-img" alt="Vacuna Clostridial">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Vacunación / prevención</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Vacuna preventiva para enfermedades clostridiales en bovinos, incluyendo tétanos,
+                        enterotoxemias y otras patologías causadas por Clostridium.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Seguir el calendario de vacunación recomendado en la zona.
+                        </div>
+                        <div class="recomendacion-item">
+                            Aplicar refuerzo si la vaca está próxima al parto o si existe riesgo por heridas o manejo intensivo.
+                        </div>
+                        <div class="recomendacion-item">
+                            Mantener registro actualizado de las vacunaciones realizadas.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Terneros: sí, se recomienda iniciar entre 1 y 2 meses de edad.
+                        </div>
+                        <div class="recomendacion-item">
+                            Vacas gestantes: sí, seguro; protege a la madre y mejora inmunidad pasiva del ternero.
+                        </div>
+                        <div class="recomendacion-item">
+                            Reforzar antes de la temporada de parición o de pastoreo.
+                        </div>
+                        <div class="recomendacion-item">
+                            Mantener cadena de frío y técnica aséptica para su aplicación.
+                        </div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Modal 13: Enrofloxacina -->
+    <div class="modal fade" id="modalMed13" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Enrofloxacina</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/enrofloxacina.png" class="modal-med-img" alt="enrofloxacina">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Antibiótico bactericida (fluoroquinolona)</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Antibiótico de amplio espectro eficaz contra infecciones respiratorias, digestivas,
+                        urinarias y sistémicas en bovinos. Actúa bloqueando la replicación bacteriana.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Administrar por vía intramuscular o subcutánea según dosis (2.5–5 mg/kg).
+                        </div>
+                        <div class="recomendacion-item">
+                            No usar de forma preventiva; solo bajo indicación veterinaria.
+                        </div>
+                        <div class="recomendacion-item">
+                            Respetar tiempos de retiro: carne 7–14 días, leche 3 días (según producto).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Terneros: sí, bajo control veterinario.
+                        </div>
+                        <div class="recomendacion-item">
+                            Vacas embarazadas: usar con precaución; algunas formulaciones no se recomiendan en gestación temprana.
+                        </div>
+                        <div class="recomendacion-item">
+                            Uso temporal: tratamientos curativos ante infecciones bacterianas comprobadas.
+                        </div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Modal 14: Flunixin Meglumine -->
+    <div class="modal fade" id="modalMed14" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Flunixin Meglumine</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/flunixin_meglumine.png" class="modal-med-img" alt="flunixin_meglumine">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Antiinflamatorio / antipirético (AINE)</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Antiinflamatorio no esteroideo usado para controlar fiebre, inflamación y dolor en procesos respiratorios, mastitis y cólicos en bovinos.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Dosis común: 1.1–2.2 mg/kg IM o IV cada 24 h (máximo 3 días).
+                        </div>
+                        <div class="recomendacion-item">
+                            No administrar junto con otros AINEs o corticoides.
+                        </div>
+                        <div class="recomendacion-item">
+                            Vigilar posibles signos de úlceras o daño renal.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Terneros: sí, si son mayores de 3 meses.
+                        </div>
+                        <div class="recomendacion-item">
+                            Vacas embarazadas: usar con precaución; evitar en los últimos días de gestación.
+                        </div>
+                        <div class="recomendacion-item">
+                            Uso temporal: control puntual de fiebre o dolor; no uso continuo.
+                        </div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal 15: Sulfadoxina + Trimetoprima -->
+    <div class="modal fade" id="modalMed15" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sulfadoxina + Trimetoprima</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/sulfadoxina_trimethoprim.png" class="modal-med-img" alt="Sulfadoxina + Trimetoprima">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Antibiótico sinérgico</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Combinación antibacteriana de amplio espectro usada para infecciones digestivas, respiratorias y urinarias. Contiene Sulfadoxina y Trimetoprima. Indicada para bovinos, porcinos, equinos y ovinos.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Dosis común: 15 mg/kg IM o IV cada 24 h.
+                        </div>
+                        <div class="recomendacion-item">
+                            No usar en animales deshidratados o con daño renal.
+                        </div>
+                        <div class="recomendacion-item">
+                            Respetar tiempos de retiro: carne 10–14 días, leche 5 días.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            Terneros: sí, en casos de infección y bajo supervisión veterinaria.
+                        </div>
+                        <div class="recomendacion-item">
+                            Vacas embarazadas: puede usarse con precaución; evitar tratamientos prolongados.
+                        </div>
+                        <div class="recomendacion-item">
+                            Uso recomendado: tratamiento curativo para infecciones bacterianas.
+                        </div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Modal 16: Vacuna contra Fiebre Aftosa -->
+<div class="modal fade" id="modalMed16" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vacuna contra Fiebre Aftosa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/vacuna_aftosa.png" class="modal-med-img" alt="Vacuna contra Fiebre Aftosa">
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Vacuna / Prevención</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Vacuna obligatoria para prevenir la fiebre aftosa, una enfermedad viral altamente contagiosa.
+                        Requerida en la mayoría de países y fundamental para la sanidad bovina.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Razas recomendadas:</strong> Todas las razas bovinas</div>
+                        <div class="recomendacion-item"><strong>Peso mínimo - máximo:</strong> Desde terneros (~2 meses) hasta adultos</div>
+                        <div class="recomendacion-item"><strong>Edad mínima - máxima:</strong> Desde 2 meses – toda la vida</div>
+                        <div class="recomendacion-item"><strong>Programa:</strong> Seguir el calendario oficial (2 veces al año en zonas endémicas)</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">Mantener siempre la cadena de frío</div>
+                        <div class="recomendacion-item"><strong>Terneros:</strong> Sí, a partir de 2 meses</div>
+                        <div class="recomendacion-item"><strong>Vacas gestantes:</strong> Sí, segura en gestación</div>
+                        <div class="recomendacion-item"><strong>Uso:</strong> Preventivo, obligatorio</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal 17: Vacuna contra Brucelosis -->
+<div class="modal fade" id="modalMed17" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vacuna contra Brucelosis</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/vacuna_brucelosis.png" class="modal-med-img" alt="Vacuna contra Brucelosis">
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Vacuna / Prevención</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Vacuna utilizada para prevenir la brucelosis bovina, una enfermedad zoonótica que causa abortos
+                        y disminuye la producción. Se aplica con cepas RB51 o S19 según normativa del país.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Razas recomendadas:</strong> Todas las razas bovinas</div>
+                        <div class="recomendacion-item"><strong>Peso mínimo - máximo:</strong> 50 kg – 900 kg</div>
+                        <div class="recomendacion-item"><strong>Edad mínima - máxima:</strong> Terneras entre 3 y 8 meses</div>
+                        <div class="recomendacion-item"><strong>Aplicación:</strong> Única en la vida, según normativa nacional</div>
+                        <div class="recomendacion-item"><strong>Autorización:</strong> Solo personal acreditado</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Terneros:</strong> Solo hembras dentro del rango 3–8 meses</div>
+                        <div class="recomendacion-item"><strong>Vacas gestantes:</strong> ⚠ No aplicar (riesgo de aborto)</div>
+                        <div class="recomendacion-item"><strong>Machos:</strong> No recomendado</div>
+                        <div class="recomendacion-item"><strong>Uso:</strong> Preventivo obligatorio</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal 18: Cobre -->
+<div class="modal fade" id="modalMed18" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cobre</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/cobre.png" class="modal-med-img" alt="cobre">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Suplemento mineral</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Suplemento mineral que mejora la pigmentación, fertilidad y respuesta inmune. Corrige deficiencias de cobre en suelos pobres.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">
+                            <strong>Razas recomendadas:</strong> Todas las razas bovinas.
+                        </div>
+                        <div class="recomendacion-item">
+                            <strong>Peso mínimo — máximo:</strong> 30 kg — 900 kg.
+                        </div>
+                        <div class="recomendacion-item">
+                            <strong>Edad mínima — máxima:</strong> Terneros — adultos.
+                        </div>
+                        <div class="recomendacion-item">
+                            <strong>Recomendaciones de uso:</strong> No sobredosificar; el exceso puede causar toxicidad hepática. Puede darse en bolos minerales o inyectables.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">Terneros: sí, con control de dosis.</div>
+                        <div class="recomendacion-item">Vacas embarazadas: sí, si hay deficiencia diagnosticada.</div>
+                        <div class="recomendacion-item">Uso según análisis de deficiencia mineral.</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal 19: Hierro Dextrano -->
+<div class="modal fade" id="modalMed19" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Hierro Dextrano</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/hierro_dextrano.png" class="modal-med-img" alt="Hierro Dextrano">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Suplemento hematínico</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Suplemento de hierro para prevenir y tratar la anemia ferropénica en terneros recién nacidos.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Razas recomendadas:</strong> Todas las razas bovinas.</div>
+                        <div class="recomendacion-item"><strong>Peso mínimo — máximo:</strong> 20–100 kg (terneros).</div>
+                        <div class="recomendacion-item"><strong>Edad mínima — máxima:</strong> 2–3 días — 2 meses.</div>
+                        <div class="recomendacion-item"><strong>Dosis:</strong> 100–200 mg IM única.</div>
+                        <div class="recomendacion-item">No repetir sin control veterinario. Desinfectar el sitio de aplicación.</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">Terneros: sí, es su principal uso.</div>
+                        <div class="recomendacion-item">Vacas embarazadas: no aplica.</div>
+                        <div class="recomendacion-item">Uso preventivo en terneros de razas lecheras.</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 20: Ketoprofeno -->
+<div class="modal fade" id="modalMed20" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Ketoprofeno</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/ketoprofeno.png" class="modal-med-img" alt="Ketoprofeno">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Antiinflamatorio no esteroideo (AINE)</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Antiinflamatorio, analgésico y antipirético utilizado para manejo de dolor, inflamación y fiebre en bovinos.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Razas recomendadas:</strong> Todas.</div>
+                        <div class="recomendacion-item"><strong>Peso mínimo — máximo:</strong> 40–900 kg.</div>
+                        <div class="recomendacion-item"><strong>Edad mínima — máxima:</strong> 1 mes — adultos.</div>
+                        <div class="recomendacion-item"><strong>Recomendaciones:</strong> No usar junto con otros AINE o corticoides. Puede causar irritación gastrointestinal.</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">Terneros: usar con cautela.</div>
+                        <div class="recomendacion-item">Vacas embarazadas: evitar en el último tercio.</div>
+                        <div class="recomendacion-item">Mantener hidratación para evitar efectos renales.</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 21: Penicilina + Estreptomicina -->
+<div class="modal fade" id="modalMed21" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Penicilina + Estreptomicina</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/penicilina_estreptomicina.png" class="modal-med-img" alt="Penicilina y Estreptomicina">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Antibiótico combinado</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Combinación de amplio espectro usada contra infecciones bacterianas en tejidos blandos, respiratorias y sistémicas.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Razas recomendadas:</strong> Todas.</div>
+                        <div class="recomendacion-item"><strong>Peso mínimo — máximo:</strong> 30–900 kg.</div>
+                        <div class="recomendacion-item"><strong>Edad mínima — máxima:</strong> 1 mes — adultos.</div>
+                        <div class="recomendacion-item"><strong>Recomendaciones:</strong> No usar en animales alérgicos a betalactámicos. Rotar antibióticos para evitar resistencia.</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">Terneros: sí, con peso adecuado.</div>
+                        <div class="recomendacion-item">Vacas embarazadas: usar solo si es estrictamente necesario.</div>
+                        <div class="recomendacion-item">Respetar tiempos de retiro en leche y carne.</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 22: Vitamina ADE -->
+<div class="modal fade" id="modalMed22" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vitamina A, D3 y E (ADE)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/vitamina_ade.png" class="modal-med-img" alt="Vitamina ADE">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Vitamina inyectable</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Complejo vitamínico esencial para visión, huesos, sistema inmune y reproducción. Útil en épocas de estrés nutricional.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Razas recomendadas:</strong> Todas.</div>
+                        <div class="recomendacion-item"><strong>Peso mínimo — máximo:</strong> 20–900 kg.</div>
+                        <div class="recomendacion-item"><strong>Edad mínima — máxima:</strong> 1 semana — adultos.</div>
+                        <div class="recomendacion-item"><strong>Recomendaciones:</strong> No sobredosificar; riesgo de hipervitaminosis A y D.</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">Terneros: sí, especialmente en climas fríos.</div>
+                        <div class="recomendacion-item">Vacas embarazadas: sí, con moderación.</div>
+                        <div class="recomendacion-item">Aplicar en épocas de baja oferta de forraje verde.</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 23: B12 + Fósforo -->
+<div class="modal fade" id="modalMed23" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vitamina B12 + Fósforo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/b12_fosforo.png" class="modal-med-img" alt="B12 + Fósforo">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Suplemento vitamínico–mineral energético</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Estimulante metabólico que mejora apetito, energía, producción y recuperación en animales en estrés o con pérdida de peso.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Razas recomendadas:</strong> Todas.</div>
+                        <div class="recomendacion-item"><strong>Peso mínimo — máximo:</strong> 30–900 kg.</div>
+                        <div class="recomendacion-item"><strong>Edad mínima — máxima:</strong> 1 mes — adultos.</div>
+                        <div class="recomendacion-item"><strong>Recomendaciones:</strong> Útil en animales débiles, anémicos o con baja producción.</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">Terneros: sí.</div>
+                        <div class="recomendacion-item">Vacas embarazadas: sí.</div>
+                        <div class="recomendacion-item">Ideal tras enfermedades o desbalances nutricionales.</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 24: Glucosa 50% -->
+<div class="modal fade" id="modalMed24" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Glucosa 50%</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/glucosa_50.png" class="modal-med-img" alt="Glucosa 50%">
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📋</div>
+                        Categoría
+                    </div>
+                    <div class="modal-section-content">
+                        <strong>Energético inyectable</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">📝</div>
+                        Descripción
+                    </div>
+                    <div class="modal-section-content">
+                        Solución hiperosmótica utilizada para hipoglucemias, cetosis y estados de debilidad extrema en bovinos.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">⭐</div>
+                        Recomendaciones Principales
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item"><strong>Razas recomendadas:</strong> Todas.</div>
+                        <div class="recomendacion-item"><strong>Peso mínimo — máximo:</strong> 40–900 kg.</div>
+                        <div class="recomendacion-item"><strong>Edad mínima — máxima:</strong> 1 mes — adultos.</div>
+                        <div class="recomendacion-item"><strong>Recomendaciones:</strong> Aplicación IV lenta. Riesgo de flebitis si se administra rápido.</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <div class="modal-section-icon">💡</div>
+                        Otras Recomendaciones
+                    </div>
+                    <div class="modal-section-content">
+                        <div class="recomendacion-item">Terneros: sí, en hipoglucemia.</div>
+                        <div class="recomendacion-item">Vacas embarazadas: sí, especialmente en posparto (riesgo de cetosis).</div>
+                        <div class="recomendacion-item">Monitorear siempre la respuesta energética.</div>
+                    </div>
+                </div>
+                <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal 25: Cloruro de Sodio -->
+    <div class="modal fade" id="modalMed25" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cloruro de Sodio (Solución Salina Isotónica IV)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="img/Solucion Salina.png" class="modal-med-img" alt="Cloruro de Sodio">
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📋</div>
+                            Categoría
+                        </div>
+                        <div class="modal-section-content">
+                            <strong>Rehidratante / Solución fisiológica</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">📝</div>
+                            Descripción
+                        </div>
+                        <div class="modal-section-content">
+                            Solución electrolítica utilizada para rehidratación, tratamiento de shock
+                            o como vehículo para administración intravenosa de medicamentos.
+                            Aporta equilibrio hídrico y favorece la estabilidad circulatoria.
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">⭐</div>
+                            Recomendaciones Principales
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                <strong>Administración:</strong> Vía intravenosa bajo supervisión profesional.
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Control:</strong> Vigilar velocidad de infusión durante todo el procedimiento.
+                            </div>
+                            <div class="recomendacion-item">
+                                <strong>Combinación:</strong> Puede mezclarse con glucosa o calcio según requerimiento clínico.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <div class="modal-section-icon">💡</div>
+                            Otras Recomendaciones
+                        </div>
+                        <div class="modal-section-content">
+                            <div class="recomendacion-item">
+                                Terneros: adecuado para rehidratación en cuadros de diarrea o deshidratación.
+                            </div>
+                            <div class="recomendacion-item">
+                                Vacas gestantes: puede usarse con control veterinario.
+                            </div>
+                            <div class="recomendacion-item">
+                                Útil en casos de deshidratación, shock o enfermedades sistémicas.
+                            </div>
+                            <div class="recomendacion-item">
+                                Mantener técnica estéril para evitar contaminación.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- MODALES: Orales / Corporales (bloque completo) -->
+
+<!-- Modal: Levamisol -->
+<div class="modal fade" id="modalLevamisol" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Levamisol</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/LevamisolOral.png" class="modal-med-img" alt="Levamisol">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Antiparasitario gastrointestinal / antihelmíntico</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Antihelmíntico eficaz contra nematodos gastrointestinales y pulmonares en bovinos. Se presenta en formulaciones orales y también como inyectable/subcutáneo según producto.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Dosis:</strong> Usar dosis exacta basada en peso corporal (varía según formulación; ejemplo orientativo: 1 mL/20 kg para formulaciones inyectables — confirmar etiqueta).</div>
+            <div class="recomendacion-item"><strong>Interacciones:</strong> No administrar junto con organofosforados, pirantel u otros que puedan interactuar.</div>
+            <div class="recomendacion-item"><strong>Tiempos de retiro:</strong> Respetar tiempos indicados en etiqueta (ejemplos típicos: leche 4 días, carne 14 días — varía por producto).</div>
+            <div class="recomendacion-item"><strong>Administración:</strong> Calcular dosis por peso; evitar sobredosificación que cause toxicidad.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones / Uso en gestación y terneros</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Terneros: puede usarse si la formulación lo permite (edad mínima depende del producto).</div>
+            <div class="recomendacion-item">Vacas gestantes: precaución, especialmente en etapas tempranas; consultar ficha técnica.</div>
+            <div class="recomendacion-item">Usar dentro de un programa de desparasitación rotativo y no como aplicación continua sin diagnóstico.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Albendazol 10% -->
+<div class="modal fade" id="modalAlbendazol" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Albendazol 10%</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/albendazol.png" class="modal-med-img" alt="Albendazol">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Antiparasitario de amplio espectro (benzimidazol)</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Antiparasitario oral que controla nematodos, cestodos y, a dosis mayores, trematodos (fasciola). Actúa inhibiendo la formación de microtúbulos en células parasitarias.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Dosis (ejemplo):</strong> orientar por peso; ejemplo citado en ficha: 1 mL/12 kg (varía según producto).</div>
+            <div class="recomendacion-item"><strong>Tiempos de retiro:</strong> leche 4 días, carne 12 días (según etiqueta del producto).</div>
+            <div class="recomendacion-item"><strong>Aplicación:</strong> administración oral, verificar formulación y calcular por peso real.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones / Uso en gestación y terneros</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">No usar en las primeras etapas de gestación (ej. no en los primeros 45 días según algunas etiquetas).</div>
+            <div class="recomendacion-item">Terneros: puede utilizarse si la edad/ formulación lo permiten.</div>
+            <div class="recomendacion-item">Usar como parte de programas de control parasitario, especialmente en épocas de riesgo.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Monensina -->
+<div class="modal fade" id="modalMonensina" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Monensina</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/monensina.png" class="modal-med-img" alt="Monensina">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Aditivo ruminal / ionóforo alimenticio</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Ionóforo que mejora la eficiencia de conversión del alimento y ayuda a prevenir acidosis ruminal en animales en producción.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Administración:</strong> Incluir en la ración o TMR según dosis del fabricante.</div>
+            <div class="recomendacion-item"><strong>Monitoreo:</strong> No administrar con exceso de otros ionóforos; controlar estado corporal y producción al introducirlo.</div>
+            <div class="recomendacion-item"><strong>Uso:</strong> Uso continuo en lotes con ración formulada para producción; consultar nutricionista.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Ajustar dosis según especie y fase productiva.</div>
+            <div class="recomendacion-item">Evitar su uso si no se controla la ración; requiere manejo técnico.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Calcio Oral (Gluconato / Borogluconato) -->
+<div class="modal fade" id="modalCalcioOral" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Calcio Oral / IV (Gluconato / Borogluconato)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/CalcioGluconatoBorogluconato.png" class="modal-med-img" alt="Calcio">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Suplemento mineral / tratamiento periparto (oral o intravenoso)</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Gluconato y borogluconato de calcio se usan para tratar o prevenir hipocalcemia en vacas alrededor del parto. Pueden administrarse oralmente o por vía intravenosa según la gravedad.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Uso:</strong> Aplicar en vacas cercanas al parto o con signos de hipocalcemia; elección de vía (oral o IV) según gravedad clínica.</div>
+            <div class="recomendacion-item"><strong>Precauciones IV:</strong> Administrar lentamente y vigilar ritmo cardíaco.</div>
+            <div class="recomendacion-item"><strong>Combinar:</strong> Puede combinarse con fósforo/magnesio si es necesario.</div>
+            <div class="recomendacion-item"><strong>Población:</strong> Principalmente para vacas en producción; no indicado para terneros.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">No usar rutinariamente en vacas sin riesgo; usar en protocolos de transición y bajo supervisión.</div>
+            <div class="recomendacion-item">Seguir protocolos veterinarios y dosis del fabricante.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Teat Dips (Clorhexidina / Yodo) -->
+<div class="modal fade" id="modalTeatDips" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Teat Dips (Clorhexidina / Yodo)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/TeatDips.png" class="modal-med-img" alt="Teat Dips">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Higiene / prevención - soluciones antisépticas para pezones</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Soluciones antisépticas aplicadas en pezones inmediatamente después del ordeño para prevenir mastitis y mejorar higiene de la glándula mamaria.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Aplicación:</strong> Aplicar inmediatamente tras el ordeño, asegurando cobertura completa del pezón.</div>
+            <div class="recomendacion-item"><strong>Integración:</strong> Parte de la rutina de higiene del ordeño junto con lavado y secado.</div>
+            <div class="recomendacion-item"><strong>Uso continuo:</strong> Usar durante toda la lactancia como medida preventiva.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Mantener cadena de frío sólo si la presentación lo requiere (según producto).</div>
+            <div class="recomendacion-item">Complementar con buenas prácticas de ordeño para reducir riesgo de mastitis.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Probióticos / Prebióticos Orales -->
+<div class="modal fade" id="modalProbioticos" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Probióticos / Prebióticos Orales</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/ProbioticosPrebioticosOrales.png" class="modal-med-img" alt="Probióticos">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Suplemento alimenticio / digestivo - microorganismos beneficiosos</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Mezcla de microorganismos vivos (levaduras y bacterias) que mejoran la salud digestiva del rumen e intestinal, incrementando eficiencia alimenticia, digestión de fibra y estabilidad del pH ruminal.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Dosis:</strong> Según producto; ejemplo orientativo en documento: 10-20 g/animal/día mezclado con alimento (ver etiqueta).</div>
+            <div class="recomendacion-item"><strong>Administración:</strong> Uso continuo o periódico; ideal en cambios de dieta, estrés o post-antibióticos.</div>
+            <div class="recomendacion-item"><strong>Beneficio:</strong> Mejora producción de leche y ganancia de peso en algunos casos.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Mezclar con alimento fresco; no con agua caliente.</div>
+            <div class="recomendacion-item">Almacenar en lugar fresco, seco y cerrado herméticamente.</div>
+            <div class="recomendacion-item">No suelen tener tiempos de retiro; revisar ficha del producto.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Fosfato Dicálcico -->
+<div class="modal fade" id="modalFosfato" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Fosfato Dicálcico</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/fosfato_dicalcico.png" class="modal-med-img" alt="Fosfato Dicálcico">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Suplemento mineral (fósforo y calcio)</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Suplemento que aporta fósforo y calcio, esenciales para formación ósea, producción de leche y reproducción. Se administra mezclado en la dieta o como mineralización.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Administración:</strong> Mezclar en la ración o suministrar como bloque/mineral según planificación nutricional.</div>
+            <div class="recomendacion-item"><strong>Control:</strong> No exceder dosis diarias; monitorizar disponibilidad de agua.</div>
+            <div class="recomendacion-item"><strong>Población:</strong> Útil desde terneros grandes hasta adultos.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Usar como parte de un programa mineral basado en análisis de suelos y pasturas.</div>
+            <div class="recomendacion-item">Consultar nutricionista para dosis precisas.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Antiparasitario Pour-On -->
+<div class="modal fade" id="modalPourOn" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Antiparasitario Pour-On (Ivermectina / Doramectina)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/pour_on.png" class="modal-med-img" alt="Pour-On">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Antiparasitario tópico (pour-on) - control externo e interno</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Producto de aplicación dorsal para control de garrapatas, piojos, ácaros y también con actividad sistémica contra algunos nematodos según formulación. Aplicar sobre línea dorsal según instrucciones.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Aplicación:</strong> Verter sobre la línea dorsal sin diluir y sin mezclar con otros productos.</div>
+            <div class="recomendacion-item"><strong>Precauciones:</strong> No bañar animales 2–3 días antes ni después de la aplicación para asegurar absorción.</div>
+            <div class="recomendacion-item"><strong>Tiempos de retiro (ejemplos):</strong> carne 35 días, leche 14 días (según producto).</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Usar como parte de campañas antiparasitarias programadas y no como único método de control.</div>
+            <div class="recomendacion-item">Rotar principios activos para prevenir resistencia.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Antiséptico Yodado (tópico) -->
+<div class="modal fade" id="modalYodo" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Antiséptico Yodado (uso tópico)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/yodado.png" class="modal-med-img" alt="Yodo">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Desinfectante / antiséptico tópico</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Solución desinfectante recomendada para heridas, ombligos de recién nacidos, material quirúrgico y zonas de ordeño.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Aplicación:</strong> Aplicar directamente sobre la zona limpia; no exceder su uso en heridas profundas.</div>
+            <div class="recomendacion-item"><strong>Uso:</strong> Ombligos de terneros, primeros auxilios y limpieza de heridas superficiales.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Usar según protocolo de higiene; evitar aplicar en grandes superficies abiertas sin control.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Suero Rehidratante Oral (Terneros) -->
+<div class="modal fade" id="modalSuero" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Suero Rehidratante Oral (Terneros)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/suero_oral.png" class="modal-med-img" alt="Suero Oral">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Rehidratante oral / terapéutico para terneros</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Mezcla de sales, glucosa y electrolitos usada para tratar la deshidratación causada por diarreas en terneros; ayuda a restablecer el balance hidroelectrolítico.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item"><strong>Administración:</strong> Con biberón o sonda oral; no sustituye la leche, alternar con alimentación.</div>
+            <div class="recomendacion-item"><strong>Dosis / Preparación:</strong> Preparar según indicaciones del producto (mezcla de sales y glucosa); mantener temperatura adecuada.</div>
+            <div class="recomendacion-item"><strong>Uso:</strong> Indicado en terneros con diarrea y deshidratación; vigilar signos clínicos.</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Administrar con biberón o sonda según gravedad; no sustituir la alimentación láctea.</div>
+            <div class="recomendacion-item">Vigilar evolución y requerir atención veterinaria si no mejora.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloruro de Sodio -->
+<div class="modal fade" id="modalCloruroSodio" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cloruro de Sodio (Solución Salina Isotónica IV)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="img/Solucion Salina.png" class="modal-med-img" alt="Cloruro de Sodio">
+        
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📋</div>Categoría</div>
+          <div class="modal-section-content">
+            <strong>Rehidratante / Solución fisiológica</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">📝</div>Descripción</div>
+          <div class="modal-section-content">
+            Solución electrolítica utilizada para rehidratación, tratamiento de shock
+            o como vehículo para administración intravenosa de medicamentos. Aporta
+            equilibrio hídrico y favorece la estabilidad circulatoria.
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">⭐</div>Recomendaciones Principales</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">
+              <strong>Administración:</strong> Vía intravenosa bajo supervisión profesional.
+            </div>
+            <div class="recomendacion-item">
+              <strong>Control:</strong> Vigilar velocidad de infusión durante todo el procedimiento.
+            </div>
+            <div class="recomendacion-item">
+              <strong>Combinación:</strong> Puede mezclarse con glucosa o calcio según requerimiento clínico.
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title"><div class="modal-section-icon">💡</div>Otras Recomendaciones / Uso en gestación y terneros</div>
+          <div class="modal-section-content">
+            <div class="recomendacion-item">Terneros: adecuado para rehidratación en cuadros de diarrea o deshidratación.</div>
+            <div class="recomendacion-item">Vacas gestantes: puede usarse con control veterinario.</div>
+            <div class="recomendacion-item">Útil en casos de deshidratación, shock o enfermedades sistémicas.</div>
+            <div class="recomendacion-item">Mantener técnica estéril para evitar contaminación.</div>
+          </div>
+        </div>
+        <div class="info-tecnica">
+                            <i class="bi bi-info-circle"></i>
+                            Esta información es de carácter general y no sustituye la asesoría de un profesional.
+                    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+    
+    <script>
+        const medicamentos = [
+    { id: 'modalMed1', nombre: 'Oxitetraciclina LA', categoria: 'Antibiótico', tipo: 'inyectable', img: "img/OxitetraciclinaLA.png" },
+    { id: 'modalMed2', nombre: 'Ivermectina 1%', categoria: 'Antiparasitario', tipo: 'inyectable', img: "img/Ivermectina.webp" },
+    { id: 'modalMed3', nombre: 'Complejo B', categoria: 'Vitamínico', tipo: 'inyectable', img: "img/complejo_b.png" },
+    { id: 'modalMed4', nombre: 'Meloxicam 2%', categoria: 'Antiinflamatorio', tipo: 'inyectable', img: "img/meloxicam.png" },
+    { id: 'modalMed5', nombre: 'Dexametasona 2mg', categoria: 'Corticosteroide', tipo: 'inyectable', img: "img/dexametasona.png" },
+    { id: 'modalLevamisol', nombre: 'Levamisol', categoria: 'Antiparasitario Oral', tipo: 'oral', img: "img/LevamisolOral.png" },
+    { id: 'modalAlbendazol', nombre: 'Albendazol 10%', categoria: 'Antiparasitario Oral', tipo: 'oral', img: "img/albendazol.png" },
+    { id: 'modalMonensina', nombre: 'Monensina', categoria: 'Aditivo Oral', tipo: 'oral', img: "img/monensina.png" },
+    { id: 'modalCalcioOral', nombre: 'Calcio Oral (Gluconato / Borogluconato)', categoria: 'Suplemento Mineral', tipo: 'oral', img: "img/CalcioGluconatoBorogluconato.png" },
+    { id: 'modalTeatDips', nombre: 'Teat Dips (Clorhexidina / Yodo)', categoria: 'Tópico', tipo: 'corporal', img: "img/TeatDips.png" },
+    { id: 'modalProbioticos', nombre: 'Probióticos / Prebióticos Orales', categoria: 'Suplemento Oral', tipo: 'oral', img: "img/ProbioticosPrebioticosOrales.png" },
+    { id: 'modalFosfato', nombre: 'Fosfato Dicálcico', categoria: 'Suplemento Mineral', tipo: 'oral', img: "img/fosfato_dicalcico.png" },
+    { id: 'modalPourOn', nombre: 'Antiparasitario Pour-On', categoria: 'Antiparasitario Tópico', tipo: 'corporal', img: "img/pour_on.png" },
+    { id: 'modalYodo', nombre: 'Antiséptico Yodado', categoria: 'Desinfectante Tópico', tipo: 'corporal', img: "img/yodado.png" },
+    { id: 'modalSuero', nombre: 'Suero Rehidratante Oral (Terneros)', categoria: 'Rehidratante Oral', tipo: 'oral', img: "img/suero_oral.png" },
+    { id: 'modalMed11', nombre: 'Selenio', categoria: 'Vitaminas y Minerales', tipo: 'inyectable', img: "img/SelenioVitaminaE.png" },
+    { id: 'modalMed12', nombre: 'Vacuna Clostridial', categoria: 'Vacuna', tipo: 'inyectable', img: "img/VacunaClostridial.png" },
+    { id: 'modalMed13', nombre: 'Enrofloxacina', categoria: 'Antibiótico', tipo: 'inyectable', img: "img/enrofloxacina.png" },
+    { id: 'modalMed14', nombre: 'Flunixin Meglumine', categoria: 'Antiinflamatorio', tipo: 'inyectable', img: "img/flunixin_meglumine.png" },
+    { id: 'modalMed15', nombre: 'Sulfadoxina + Trimetoprima', categoria: 'Antibiótico', tipo: 'inyectable', img: "img/sulfadoxina_trimethoprim.png" },
+    { id: 'modalMed16', nombre: 'Vacuna contra Fiebre Aftosa', categoria: 'Vacuna', tipo: 'inyectable', img: "img/vacuna_aftosa.png" },
+    { id: 'modalMed17', nombre: 'Vacuna contra Brucelosis', categoria: 'Vacuna', tipo: 'inyectable', img: "img/vacuna_brucelosis.png" },
+    { id: 'modalMed18', nombre: 'Cobre', categoria: 'Mineral inyectable', tipo: 'inyectable', img: "img/cobre.png" },
+    { id: 'modalMed19', nombre: 'Hierro Dextrano', categoria: 'Minerales', tipo: 'inyectable', img: "img/hierro_dextrano.png" },
+    { id: 'modalMed20', nombre: 'Ketoprofeno', categoria: 'Antiinflamatorio', tipo: 'inyectable', img: "img/ketoprofeno.png" },
+    { id: 'modalMed21', nombre: 'Penicilina + Estreptomicina', categoria: 'Antibiótico', tipo: 'inyectable', img: "img/penicilina_estreptomicina.png" },
+    { id: 'modalMed22', nombre: 'Vitamina A, D3 y E', categoria: 'Vitamínico', tipo: 'inyectable', img: "img/vitamina_ade.png" },
+    { id: 'modalMed23', nombre: 'Complejo B12 + Fósforo', categoria: 'Vitamínico / Mineral', tipo: 'inyectable', img: "img/b12_fosforo.png" },
+    { id: 'modalMed24', nombre: 'Glucosa al 50%', categoria: 'Energético', tipo: 'inyectable', img: "img/glucosa_50.png" },
+    { id: 'modalMed25', nombre: 'Cloruro de Sodio', categoria: 'Rehidratante', tipo: 'oral', img: "img/Solucion Salina.png" }
+];
+
+
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const clearSearch = document.getElementById('clearSearch');
+
+        // Función de búsqueda
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            
+            if (query.length > 0) {
+                clearSearch.style.display = 'flex';
+                const resultados = medicamentos.filter(med => 
+                    med.nombre.toLowerCase().includes(query) || 
+                    med.categoria.toLowerCase().includes(query) ||
+                    med.tipo.toLowerCase().includes(query)
+                );
+                
+                mostrarResultados(resultados, query);
+            } else {
+                clearSearch.style.display = 'none';
+                searchResults.style.display = 'none';
+            }
+        });
+
+        // Función para mostrar resultados
+        function mostrarResultados(resultados, query) {
+            if (resultados.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <p>No se encontraron medicamentos para "${query}"</p>
+                    </div>
+                `;
+                searchResults.style.display = 'block';
+                return;
+            }
+
+            let html = '';
+            resultados.forEach(med => {
+                html += `
+                    <div class="search-result-item" onclick="abrirModal('${med.id}')">
+                        <img src="${med.img}" alt="${med.nombre}" class="search-result-icon">
+                        <div class="search-result-info">
+                            <div class="search-result-title">${med.nombre}</div>
+                            <div class="search-result-category">${med.categoria} • ${med.tipo === 'inyectable' ? 'Inyectable' : 'Oral/Corporal'}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            searchResults.innerHTML = html;
+            searchResults.style.display = 'block';
+        }
+
+        // Función para abrir modal
+        function abrirModal(modalId) {
+            searchInput.value = '';
+            clearSearch.style.display = 'none';
+            searchResults.style.display = 'none';
+            
+            const modal = new bootstrap.Modal(document.getElementById(modalId));
+            modal.show();
+        }
+
+        // Limpiar búsqueda
+        clearSearch.addEventListener('click', function() {
+            searchInput.value = '';
+            clearSearch.style.display = 'none';
+            searchResults.style.display = 'none';
+            searchInput.focus();
+        });
+
+        // Cerrar resultados al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-wrapper') && !e.target.closest('.search-results')) {
+                searchResults.style.display = 'none';
+            }
+        });
+
+    // 🔗 CONFIGURA TU ENLACE AQUÍ
+  const APK_URL = "https://drive.google.com/file/d/1AzI0q8QNbPIYP10eewEgUaiu184At9aA/view?usp=drive_link";
+  
+  // Actualizar botón de descarga
+  document.getElementById('btn-download-apk').href = APK_URL;
+  
+  // Generar QR dinámicamente
+  const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(APK_URL)}`;
+  document.getElementById('qr-code-img').src = qrApiUrl;
+    </script>
+</body>
+</html>

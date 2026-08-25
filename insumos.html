@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoviGestf</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/insumos.css">
+
+</head>
+<body>
+ <header>
+
+ <nav class="navbar navbar-expand-lg ">
+  <div class="container-fluid ">
+
+    <a class="navbar-brand" >
+      <img src="img/LogoAgrocontrol.png" alt="Bootstrap" width="100" height="100">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+         <li class="nav-item">
+          <a class="nav-link" href="contenidoPrincipal.html" > Inicio </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Vacas
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="Jersey.html">Jersey</a></li>
+            <li><hr class="dropdown-divider" ></li>
+            <li><a class="dropdown-item" href="Girolando.html">Girolando</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="Gyr.html">Gyr</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="simmental.html">Simmental</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="Medicamentos.html">Medicamentos</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="insumos.html">Insumos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="enfermedades.html">Enfermedades</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="Alertas y recordatorios.html" >Recordatorios </a>
+        </li>
+
+         <li class="nav-item">
+          <a class="nav-link" href="control.html" > Control </a>
+        </li>
+
+        <li class="nav-item">
+              <a class="nav-link" href="Costos.html">Costos</a>
+            </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="Perfilusuario.html" > Perfil </a>
+        </li>
+        
+
+      </ul>
+
+      <!-- 📱 BOTÓN DESCARGAR APP (Alineado a la derecha) -->
+      <div class="ms-auto">
+        <button class="btn-descargar-app" data-bs-toggle="modal" data-bs-target="#modalQR">
+          <span class="download-icon">📱</span>
+          <span class="download-text">Descargar App</span>
+        </button>
+      </div>
+       
+    </div>
+  </div>
+ </nav>
+  </header>
+
+ 
+<main>
+  <div class="container">
+    <h1 class="section-title">Insumos Ganaderos</h1>
+
+    <!-- Barra de búsqueda para Insumos -->
+    <div class="search-container">
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInputInsumos" class="search-input" placeholder="Buscar insumo">
+            <button class="search-clear" id="clearSearchInsumos" style="display: none;">✕</button>
+        </div>
+        <div id="searchResultsInsumos" class="search-results" style="display: none;"></div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Concentrado balanceado -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/concentrado insumo.jpg" class="card-img-top" alt="Concentrado">
+          <div class="card-body">
+            <h5 class="card-title">Concentrado balanceado</h5>
+            <p class="card-text">Mezcla homogénea de granos, harinas, minerales y vitaminas para complementar la dieta y optimizar rendimiento.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalConcentrado">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forraje verde (pasto / silo) -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Pasturas insumo.jpg" class="card-img-top" alt="Forraje verde">
+          <div class="card-body">
+            <h5 class="card-title">Forraje verde (pasto / silo)</h5>
+            <p class="card-text">Pasto fresco o ensilado que constituye la principal fuente de fibra, agua y nutrientes del ganado.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalForraje">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales Minerales -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/sales insumos.jpg" class="card-img-top" alt="Sales Minerales">
+          <div class="card-body">
+            <h5 class="card-title">Sales Minerales</h5>
+            <p class="card-text">Mezcla de macro y micro minerales esenciales para prevenir deficiencias nutricionales.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalSales">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Melaza de caña -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Melaza insumo.avif" class="card-img-top" alt="Melaza">
+          <div class="card-body">
+            <h5 class="card-title">Melaza de caña</h5>
+            <p class="card-text">Subproducto líquido rico en azúcares y minerales, usado como fuente de energía y palatabilizante.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalMelaza">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suplemento proteico -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/suplemento_proteico.png" class="card-img-top" alt="Suplemento proteico">
+          <div class="card-body">
+            <h5 class="card-title">Suplemento proteico</h5>
+            <p class="card-text">Mezcla de harinas (soya, algodón, maíz) para aumentar proteína en la dieta.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalSuplementoProteico">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Harina de maíz -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/harina_maiz.png" class="card-img-top" alt="Harina de maíz">
+          <div class="card-body">
+            <h5 class="card-title">Harina de maíz</h5>
+            <p class="card-text">Producto molido del maíz, rico en almidón y altamente digestible.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalHarinaMaiz">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Afrecho de trigo -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/afrecho_trigo.png" class="card-img-top" alt="Afrecho de trigo">
+          <div class="card-body">
+            <h5 class="card-title">Afrecho de trigo</h5>
+            <p class="card-text">Subproducto del molido del trigo, rico en fibra y proteínas.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalAfrecho">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Salvado de arroz -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/salvado_arroz.png" class="card-img-top" alt="Salvado de arroz">
+          <div class="card-body">
+            <h5 class="card-title">Salvado de arroz</h5>
+            <p class="card-text">Subproducto del pulido del arroz, rico en grasas y vitaminas B.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalSalvado">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ensilaje de maíz -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/silo insumo.jpg" class="card-img-top" alt="Ensilaje de maíz">
+          <div class="card-body">
+            <h5 class="card-title">Ensilaje de maíz</h5>
+            <p class="card-text">Forraje conservado mediante fermentación anaeróbica, alta energía y palatabilidad.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalEnsilajeMaiz">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suplemento vitamínico-mineral -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/suplemento_vitaminico.png" class="card-img-top" alt="Suplemento vitamínico-mineral">
+          <div class="card-body">
+            <h5 class="card-title">Suplemento vitamínico-mineral</h5>
+            <p class="card-text">Combinación de vitaminas y minerales para mejorar inmunidad y metabolismo.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalVitaMineral">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heno de alfalfa -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/heno_alfalfa.png" class="card-img-top" alt="Heno de alfalfa">
+          <div class="card-body">
+            <h5 class="card-title">Heno de alfalfa</h5>
+            <p class="card-text">Forraje seco rico en proteína, calcio y fibra digestible.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalHenoAlfalfa">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pasto de corte fresco -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/pasto_corte_fresco.png" class="card-img-top" alt="Pasto de corte">
+          <div class="card-body">
+            <h5 class="card-title">Pasto de corte fresco</h5>
+            <p class="card-text">Pasto fresco cortado (kikuyo, estrella africana) para suministro diario.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalPastoCorte">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maíz triturado -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/maiz_triturado.png" class="card-img-top" alt="Maíz triturado">
+          <div class="card-body">
+            <h5 class="card-title">Maíz triturado</h5>
+            <p class="card-text">Grano de maíz molido que aporta energía fácilmente digestible.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalMaizTriturado">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pasto ensilado de sorgo -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/ensilado_sorgo.png" class="card-img-top" alt="Pasto ensilado de sorgo">
+          <div class="card-body">
+            <h5 class="card-title">Pasto ensilado de sorgo</h5>
+            <p class="card-text">Sorgo picado y fermentado, riqueza en energía y fibra digestible.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalSorgo">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aceite de palma o girasol -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/aceite_palma_girasol.png" class="card-img-top" alt="Aceite vegetal">
+          <div class="card-body">
+            <h5 class="card-title">Aceite de palma o girasol</h5>
+            <p class="card-text">Fuente concentrada de grasas vegetales para aumentar densidad energética.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalAceite">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Levaduras nutricionales -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/levaduras_nutricionales.png" class="card-img-top" alt="Levaduras">
+          <div class="card-body">
+            <h5 class="card-title">Levaduras nutricionales</h5>
+            <p class="card-text">Microorganismos que equilibran flora ruminal y optimizan digestión.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalLevaduras">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloques de sal mineral -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/bloques_sal_mineral.png" class="card-img-top" alt="Bloques de sal mineral">
+          <div class="card-body">
+            <h5 class="card-title">Bloques de sal mineral</h5>
+            <p class="card-text">Bloques sólidos con minerales esenciales para libre consumo.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalBloquesSal">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tortas de algodón o soya -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/tortas_algodon_soya.png" class="card-img-top" alt="Tortas">
+          <div class="card-body">
+            <h5 class="card-title">Tortas de algodón / soya</h5>
+            <p class="card-text">Subproducto rico en proteínas para mezclar con concentrado.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalTortasAlgodon">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suero de leche -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/suero_leche.png" class="card-img-top" alt="Suero de leche">
+          <div class="card-body">
+            <h5 class="card-title">Suero de leche</h5>
+            <p class="card-text">Subproducto líquido del procesamiento de leche, útil para terneros.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalSueroLeche">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maíz húmedo (grano partido) -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/maiz_humedo.png" class="card-img-top" alt="Maíz húmedo">
+          <div class="card-body">
+            <h5 class="card-title">Maíz húmedo (grano partido)</h5>
+            <p class="card-text">Grano partido y húmedo, altamente digestible y energético.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalMaizHumedo">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ensilaje de sorgo dulce -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/ensilaje_sorgo_dulce.png" class="card-img-top" alt="Ensilaje de sorgo dulce">
+          <div class="card-body">
+            <h5 class="card-title">Ensilaje de sorgo dulce</h5>
+            <p class="card-text">Sorgo fermentado rico en azúcares, mantiene energía en la dieta.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalSorgoDulce">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aceite de palma en bloque -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/aceite_palma_bloque.png" class="card-img-top" alt="Aceite en bloque">
+          <div class="card-body">
+            <h5 class="card-title">Aceite de palma en bloque</h5>
+            <p class="card-text">Bloques de grasa vegetal para suplementación energética controlada.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalAceiteBloque">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pellets de alfalfa -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/pellets_alfalfa.png" class="card-img-top" alt="Pellets de alfalfa">
+          <div class="card-body">
+            <h5 class="card-title">Pellets de alfalfa</h5>
+            <p class="card-text">Forraje procesado y comprimido a partir de alfalfa deshidratada.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalPelletsAlfalfa">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Urea alimenticia -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/urea_alimenticia.png" class="card-img-top" alt="Urea alimenticia">
+          <div class="card-body">
+            <h5 class="card-title">Urea alimenticia (grado bovino)</h5>
+            <p class="card-text">Fuente de nitrógeno no proteico para estimular proteína microbiana en el rumen.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalUrea">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mineralizado con fósforo alto -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/mineralizado_fosforo.png" class="card-img-top" alt="Mineralizado con fósforo">
+          <div class="card-body">
+            <h5 class="card-title">Mineralizado con fósforo alto</h5>
+            <p class="card-text">Mezcla mineral específica con alto fósforo para vacas gestantes y en crecimiento.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalMineralFosforo">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premezcla probiótica -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/premezcla_probiotica.png" class="card-img-top" alt="Premezcla probiótica">
+          <div class="card-body">
+            <h5 class="card-title">Premezcla probiótica</h5>
+            <p class="card-text">Mezcla de microorganismos y enzimas para mejorar el equilibrio del rumen.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalPremezclaProbiotica">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heno de pasto kikuyo -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/heno_kikuyo.png" class="card-img-top" alt="Heno kikuyo">
+          <div class="card-body">
+            <h5 class="card-title">Heno de pasto kikuyo</h5>
+            <p class="card-text">Forraje conservado de kikuyo, buena fibra digestible y minerales.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalHenoKikuyo">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tortas de girasol -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/tortas_girasol.png" class="card-img-top" alt="Tortas de girasol">
+          <div class="card-body">
+            <h5 class="card-title">Tortas de girasol</h5>
+            <p class="card-text">Subproducto proteinado útil en mezclas para engorde y lechería.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalTortasGirasol">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Harina de yuca -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/harina_yuca.png" class="card-img-top" alt="Harina de yuca">
+          <div class="card-body">
+            <h5 class="card-title">Harina de yuca</h5>
+            <p class="card-text">Producto obtenido de la yuca, rico en carbohidratos de fácil digestión.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalHarinaYuca">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suplemento Ca-P 2:1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card insumo-card">
+          <img src="img/Insumos/calcio_fosforo.png" class="card-img-top" alt="Suplemento Ca-P 2:1">
+          <div class="card-body">
+            <h5 class="card-title">Suplemento Ca-P 2:1</h5>
+            <p class="card-text">Mezcla mineral con relación Ca:P 2:1 para soporte óseo y prevención de hipocalcemia.</p>
+            <button type="button" class="btn btn-info-insumo" data-bs-toggle="modal" data-bs-target="#modalCaP">Más Información</button>
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- /.row -->
+  </div> <!-- /.container -->
+</main>
+
+<!-- MODAL QR CODE -->
+<div class="modal fade" id="modalQR" tabindex="-1" aria-labelledby="modalQRLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-qr">
+      <div class="modal-header border-0">
+        <h5 class="modal-title w-100 text-center" id="modalQRLabel">
+          📱 Descarga la App BoviGestf
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center p-4">
+        <p class="mb-4">Escanea el código QR con tu dispositivo móvil</p>
+        
+        <!-- 👇 AQUÍ VA TU CÓDIGO QR -->
+        <div class="qr-container">
+          <img id="qr-code-img" src="" alt="QR Code" class="qr-image">
+        </div>
+
+        <div class="download-info mt-4">
+          <div class="info-badge">
+            <span class="badge-icon">🤖</span>
+            <span class="badge-text">Android APK</span>
+          </div>
+          <p class="text-muted small mt-3 mb-0">
+            O descarga directamente desde tu móvil:
+          </p>
+          <!-- BOTÓN DE DESCARGA DIRECTA -->
+          <a id="btn-download-apk" href="#" class="btn btn-download-direct mt-2">
+            <span>⬇️</span> Descargar APK
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================
+     MODALES: INSUMOS 
+     ========================== -->
+
+<!-- Modal: Concentrado balanceado -->
+<div class="modal fade" id="modalConcentrado" tabindex="-1" aria-labelledby="modalConcentradoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalConcentradoLabel">Concentrado balanceado</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Mezcla homogénea de granos molidos, harinas vegetales, minerales y vitaminas formulada para complementar la dieta del ganado bovino, optimizando su rendimiento productivo.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Aporte equilibrado de energía, proteínas y micronutrientes</li>
+            <li>Favorece crecimiento, condición corporal y producción de leche</li>
+            <li>Mejora eficiencia alimenticia</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Administrar en comederos limpios en 2-3 raciones diarias según peso, edad y tipo de producción. En vacas lecheras: 1 a 2 kg por cada 3 litros de leche producida.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Conservar en lugar seco, ventilado y protegido de la humedad; mantener sacos sobre tarimas y rotar por fecha.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Forraje verde (pasto / silo) -->
+<div class="modal fade" id="modalForraje" tabindex="-1" aria-labelledby="modalForrajeLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalForrajeLabel">Forraje verde (pasto / silo)</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Pasto fresco o conservado (ensilado) que constituye la principal fuente de fibra, agua y nutrientes para el ganado bovino. Incluye especies como kikuyo, estrella africana, maíz forrajero o caña forrajera.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Favorece la digestión y funcionamiento del rumen</li>
+            <li>Aporta energía natural y reduce costos de alimentación</li>
+            <li>Contribuye al bienestar animal</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Suministrar directamente en potrero o comederos; en silo ofrecer picado en porciones controladas. Se recomienda que el forraje represente 60-80% de la dieta; 30-40 kg/día en lecheras como referencia.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>El pasto fresco debe consumirse al corte. El silo se conserva en bolsas o silos herméticos, en lugares secos y sombreados.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Sales Minerales -->
+<div class="modal fade" id="modalSales" tabindex="-1" aria-labelledby="modalSalesLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSalesLabel">Sales Minerales</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Mezcla balanceada de minerales esenciales (calcio, fósforo, sodio, zinc, cobre, magnesio, etc.) que el forraje puede no suministrar completamente.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Previene deficiencias minerales</li>
+            <li>Mejora fertilidad, inmunidad y producción</li>
+            <li>Optimiza crecimiento óseo</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer en saladeros o bloques de libre consumo (80-120 g/día). También se pueden mezclar cantidades con concentrado.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Conservar en lugares secos y protegidos de humedad.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Melaza de caña -->
+<div class="modal fade" id="modalMelaza" tabindex="-1" aria-labelledby="modalMelazaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalMelazaLabel">Melaza de caña</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Subproducto líquido de la industria azucarera, rico en azúcares simples, minerales y vitaminas B. Se utiliza como fuente de energía y palatabilizante.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Aumenta consumo de alimento</li>
+            <li>Mejora palatabilidad</li>
+            <li>Aporta energía inmediata</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Mezclar con concentrados o rociar sobre forraje (0.5–1.5 kg/animal/día). Diluir 1:1 con agua para bloques.</p>
+        </div>
+        <div class="info-section">
+          <h5>Dosificación</h5>
+          <p>0.5-1.5 kg por animal por día; no exceder 15% de la materia seca total.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Suplemento proteico -->
+<div class="modal fade" id="modalSuplementoProteico" tabindex="-1" aria-labelledby="modalSuplementoProteicoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSuplementoProteicoLabel">Suplemento proteico</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Mezcla concentrada de harinas vegetales (soya, algodón, maíz) diseñada para aumentar proteína en la dieta del bovino.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Promueve desarrollo muscular y ganancia de peso</li>
+            <li>Mejora producción láctea</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Mezclar con concentrado o suministrar directamente (0.5–1 kg/día según peso y etapa).</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Guardar en lugar fresco y seco, libre de humedad y plagas.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Harina de maíz -->
+<div class="modal fade" id="modalHarinaMaiz" tabindex="-1" aria-labelledby="modalHarinaMaizLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalHarinaMaizLabel">Harina de maíz</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Producto molido del grano de maíz seco, rico en almidón y altamente digestible.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Fuente de energía económica</li>
+            <li>Mejora conversión alimenticia y rendimiento productivo</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Mezclar con concentrado o forraje (1–2 kg diarios según peso y etapa).</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Conservar en sacos cerrados y en lugares ventilados, evitando roedores y humedad.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Afrecho de trigo -->
+<div class="modal fade" id="modalAfrecho" tabindex="-1" aria-labelledby="modalAfrechoTrigoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalAfrechoTrigoLabel">Afrecho de trigo</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Subproducto del procesamiento del trigo rico en fibra, proteínas y minerales. Ideal como suplemento energético y digestivo para bovinos.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Mejora la digestión por su alto contenido de fibra</li>
+            <li>Aporta energía y proteína económica</li>
+            <li>Favorece el tránsito intestinal</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer mezclado con otros concentrados o forrajes. En bovinos adultos suministrar entre 1 y 3 kg diarios según la dieta.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Guardar en lugar seco y ventilado para evitar compactaciones y hongos.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Salvado de arroz -->
+<div class="modal fade" id="modalSalvado" tabindex="-1" aria-labelledby="modalSalvadoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSalvadoLabel">Salvado de arroz</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Subproducto del pulido del arroz, rico en grasas, proteínas y vitaminas del complejo B.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Aumenta densidad energética y condición corporal</li>
+            <li>Estimula producción de leche</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Mezclar con concentrado o forraje (0.5–1 kg/día).</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Guardar en recipientes secos y protegidos del calor para evitar enranciamiento.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Ensilaje de maíz -->
+<div class="modal fade" id="modalEnsilajeMaiz" tabindex="-1" aria-labelledby="modalEnsilajeMaizLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalEnsilajeMaizLabel">Ensilaje de maíz</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Ensilaje de maíz: planta completa cosechada en estado lechoso-pastoso, picada y compactada en estructuras herméticas para fermentación anaeróbica.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Alta concentración energética y palatabilidad</li>
+            <li>Aumenta producción de leche y ganancia de peso</li>
+            <li>Conservación prolongada si se manipula correctamente</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Proceso</h5>
+          <p>Cosechar con 30–35% de materia seca, picar 1–2 cm, compactar, cubrir herméticamente y fermentar mínimo 21 días.</p>
+        </div>
+        <div class="info-section">
+          <h5>Suministro</h5>
+          <p>Lecheras: 15–25 kg/día. Ganado de carne: 10–20 kg/día. Combinar con heno o pasto para equilibrar la dieta.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Suplemento vitamínico-mineral -->
+<div class="modal fade" id="modalVitaMineral" tabindex="-1" aria-labelledby="modalSuplementoVMLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSuplementoVMLabel">Suplemento vitamínico-mineral</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Mezcla de vitaminas y minerales esenciales que corrigen deficiencias nutricionales y favorecen el desempeño fisiológico del ganado.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Fortalece el sistema inmune</li>
+            <li>Mejora fertilidad, crecimiento y producción láctea</li>
+            <li>Previene enfermedades por deficiencias minerales</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Mezclado en el concentrado o en sistemas de libre acceso según la recomendación del fabricante.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Guardar en recipientes cerrados, lejos de humedad y calor.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Heno de alfalfa -->
+<div class="modal fade" id="modalHenoAlfalfa" tabindex="-1" aria-labelledby="modalHenoAlfalfaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalHenoAlfalfaLabel">Heno de alfalfa</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Forraje seco de alto valor proteico y excelente digestibilidad. Muy usado como alimento base o de refuerzo para bovinos en producción.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Rico en proteína de alta calidad</li>
+            <li>Favorece producción de leche y ganancia de peso</li>
+            <li>Alto aporte de calcio y vitaminas</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer entre 3 y 6 kg diarios según tamaño y etapa productiva del animal.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener en bodegas secas y elevadas del piso para evitar humedad.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Pasto de corte fresco -->
+<div class="modal fade" id="modalPastoCorte" tabindex="-1" aria-labelledby="modalPastoCorteLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalPastoCorteLabel">Pasto de corte fresco</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Forraje verde recién cortado, de alta humedad y buena palatabilidad, ideal para suplementar o alimentar en sistemas intensivos.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Aporte constante de fibra y energía</li>
+            <li>Favorece rumia y salud digestiva</li>
+            <li>Excelente opción para épocas secas</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Servir fresco en comederos limpios en cantidades de 10 a 25 kg por día según el tipo de ganado.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Evitar la compactación y humedad excesiva; usar el mismo día del corte.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Maíz triturado -->
+<div class="modal fade" id="modalMaizTriturado" tabindex="-1" aria-labelledby="modalMaizTrituradoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalMaizTrituradoLabel">Maíz triturado</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Grano de maíz molido parcialmente que ofrece alta energía y excelente digestibilidad para bovinos en crecimiento y producción.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Fuente energética de rápida disponibilidad</li>
+            <li>Mejora ganancia de peso</li>
+            <li>Aumenta producción de leche cuando se combina con forraje</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Administrar entre 1 y 4 kg diarios según el nivel de producción y tamaño del animal.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Guardar en sacos o silos limpios, secos y lejos de roedores.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Pasto ensilado de sorgo -->
+<div class="modal fade" id="modalSorgo" tabindex="-1" aria-labelledby="modalEnsiladoSorgoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalEnsiladoSorgoLabel">Pasto ensilado de sorgo</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Forraje fermentado a base de sorgo, altamente energético y conservado para garantizar alimento en épocas de escasez.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Aporte estable de energía todo el año</li>
+            <li>Excelente conservación y palatabilidad</li>
+            <li>Ideal para sistemas intensivos y lechería</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer entre 10 y 20 kg diarios. Adaptar gradualmente para evitar desbalances digestivos.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener el silo bien sellado. Consumir rápidamente una vez abierto.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Aceite de palma o girasol -->
+<div class="modal fade" id="modalAceite" tabindex="-1" aria-labelledby="modalAceitePalmaGirasolLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalAceitePalmaGirasolLabel">Aceite de palma o girasol</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Aceite vegetal que mejora la densidad energética de la dieta, usado como suplemento para animales de alta producción.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Aumenta energía sin causar acidosis</li>
+            <li>Mejora condición corporal</li>
+            <li>Incrementa eficiencia alimenticia</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Mezclar de 100 a 400 ml por día según nivel de producción. No exceder para evitar rechazo del alimento.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Conservar en recipientes sellados, protegidos del calor y la luz directa.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Levaduras nutricionales -->
+<div class="modal fade" id="modalLevaduras" tabindex="-1" aria-labelledby="modalLevadurasNutricionalesLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLevadurasNutricionalesLabel">Levaduras nutricionales</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Suplemento basado en microorganismos inactivos o vivos que mejoran la fermentación ruminal y la absorción de nutrientes.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Mejora la digestibilidad de fibras</li>
+            <li>Aumenta la producción de leche</li>
+            <li>Favorece el equilibrio de la microbiota ruminal</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Suministrar mezclado en el concentrado según dosis del fabricante (generalmente 20 a 60 g por animal/día).</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener en envases herméticos, en lugares frescos y lejos de la luz directa.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Bloques de sal mineral -->
+<div class="modal fade" id="modalBloquesSal" tabindex="-1" aria-labelledby="modalBloquesSalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalBloquesSalLabel">Bloques de sal mineral</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Bloques prensados con minerales esenciales como sodio, fósforo y microelementos para suplementación libre.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Favorecen la correcta hidratación y apetito</li>
+            <li>Corrigen deficiencias minerales del pasto</li>
+            <li>Fáciles de usar en cualquier sistema productivo</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Colocar en saladeros protegidos del agua para que el ganado consuma a voluntad.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener en superficies secas y a la sombra; evitar contacto directo con lluvia o humedad.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Tortas de algodón / soya -->
+<div class="modal fade" id="modalTortasAlgodon" tabindex="-1" aria-labelledby="modalTortasAlgodonSoyaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTortasAlgodonSoyaLabel">Tortas de algodón / soya</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Subproductos oleaginosos ricos en proteína, fibra y energía, ideales para dietas de crecimiento y producción.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Alta proteína de calidad para ganancia de peso</li>
+            <li>Mejora condición corporal y producción de leche</li>
+            <li>Buena combinación con granos y forrajes</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer de 1 a 3 kg por día según etapa productiva y tipo de animal.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Conservar en sacos limpios, sobre tarimas, en un lugar ventilado y seco.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Suero de leche -->
+<div class="modal fade" id="modalSueroLeche" tabindex="-1" aria-labelledby="modalSueroLecheLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSueroLecheLabel">Suero de leche</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Líquido derivado del proceso de elaboración de quesos, rico en lactosa, proteínas y minerales, usado como suplemento energético hídrico.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Aporta energía rápida y líquidos</li>
+            <li>Favorece flora ruminal por sus azúcares</li>
+            <li>Muy económico y fácil de suministrar</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Suministrar de 5 a 20 litros por día, preferiblemente mezclado con forraje o concentrado. Evitar excesos súbitos.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener refrigerado y usar dentro de 24–48 horas para evitar fermentación excesiva.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Maíz húmedo (grano partido) -->
+<div class="modal fade" id="modalMaizHumedo" tabindex="-1" aria-labelledby="modalMaizHumedoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalMaizHumedoLabel">Maíz húmedo (grano partido)</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Grano de maíz partido con alta humedad, destinado a mejorar la energía disponible y la digestibilidad en la dieta bovina.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Mayor digestibilidad respecto al grano seco</li>
+            <li>Excelente fuente de energía</li>
+            <li>Aumenta ganancia de peso y producción lechera</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer entre 1 y 3 kg diarios según etapa productiva y peso del animal.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener en recipientes tapados y evitar fermentación excesiva. Consumir rápidamente.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Ensilaje de sorgo dulce -->
+<div class="modal fade" id="modalSorgoDulce" tabindex="-1" aria-labelledby="modalEnsilajeSorgoDulceLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalEnsilajeSorgoDulceLabel">Ensilaje de sorgo dulce</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Forraje fermentado a partir de variedades dulces de sorgo, con alto contenido energético y excelente conservación.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Alta palatabilidad por su contenido de azúcares</li>
+            <li>Aporta energía constante durante todo el año</li>
+            <li>Favorece la producción de leche y condición corporal</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer entre 10 y 20 kg diarios, ajustando según el nivel productivo del animal.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener el silo sellado. Consumir rápidamente al abrir para evitar deterioro.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Aceite de palma en bloque -->
+<div class="modal fade" id="modalAceiteBloque" tabindex="-1" aria-labelledby="modalAceitePalmaBloqueLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalAceitePalmaBloqueLabel">Aceite de palma en bloque</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Suplemento energético sólido derivado de aceite de palma, diseñado para aumentar la densidad calórica sin afectar la fermentación ruminal.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Alto aporte energético en formato estable</li>
+            <li>Mejora condición corporal y producción de leche</li>
+            <li>Fácil manejo y almacenamiento</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Administrar entre 100 g y 300 g diarios mezclado en el concentrado.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener en un lugar fresco y seco, protegido de temperaturas altas para evitar derretimiento.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Pellets de alfalfa -->
+<div class="modal fade" id="modalPelletsAlfalfa" tabindex="-1" aria-labelledby="modalPelletsAlfalfaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalPelletsAlfalfaLabel">Pellets de alfalfa</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Alfalfa deshidratada y prensada en pellets, con alta proteína y excelente digestibilidad. Ideal como sustituto parcial del heno.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Estable, fácil de almacenar y de alta calidad nutricional</li>
+            <li>Mejora la producción láctea y la ganancia de peso</li>
+            <li>Buena alternativa cuando el heno escasea</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Suministrar entre 1 y 4 kg diarios según el tipo de producción. Puede hidratarse para mejorar palatabilidad.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Conservar en sacos secos, ventilados y protegidos de la humedad.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Urea alimenticia -->
+<div class="modal fade" id="modalUrea" tabindex="-1" aria-labelledby="modalUreaAlimenticiaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalUreaAlimenticiaLabel">Urea alimenticia (grado bovino)</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Fuente de nitrógeno no proteico utilizada para estimular el crecimiento de microorganismos ruminales y mejorar la digestión de fibras.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Aumenta la síntesis de proteína microbiana</li>
+            <li>Mejora el aprovechamiento de forrajes pobres</li>
+            <li>Económica comparada con otras fuentes proteicas</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Usar con extrema precaución. No exceder 1% del total de materia seca de la dieta. Mezclar homogéneamente en el concentrado.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener en envases sellados, lejos de humedad. Evitar contacto con agua.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Mineralizado con fósforo alto -->
+<div class="modal fade" id="modalMineralFosforo" tabindex="-1" aria-labelledby="modalMineralFosforoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalMineralFosforoLabel">Mineralizado con fósforo alto</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Mezcla mineral formulada con alto contenido de fósforo, calcio y microelementos esenciales para apoyar el desarrollo óseo y las funciones reproductivas del bovino.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Mejora el crecimiento y la formación ósea</li>
+            <li>Favorece la fertilidad y la salud reproductiva</li>
+            <li>Previene deficiencias en suelos pobres en fósforo</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer en saladeros para libre consumo o mezclar con el concentrado en dosis de referencia de 80–120 g/día por vaca adulta, según etapa productiva y recomendación técnica.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Conservar en un lugar seco, fresco y protegido de la humedad. Mantener los sacos cerrados y elevados del suelo.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Premezcla probiótica -->
+<div class="modal fade" id="modalPremezclaProbiotica" tabindex="-1" aria-labelledby="modalPremezclaProbioticaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalPremezclaProbioticaLabel">Premezcla probiótica</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Mezcla de microorganismos benéficos y aditivos que mejoran la salud digestiva del ganado y optimizan la eficiencia en el aprovechamiento del alimento.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Mejora la flora ruminal</li>
+            <li>Reduce acidosis y problemas digestivos</li>
+            <li>Favorece el aumento de peso y producción de leche</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Mezclar directamente con el concentrado o suplemento. Dosificar según indicación del fabricante, normalmente entre 10 y 30 g por animal/día.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Conservar en un lugar fresco y protegido de la luz solar directa para mantener la viabilidad de los microorganismos.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Heno de pasto kikuyo -->
+<div class="modal fade" id="modalHenoKikuyo" tabindex="-1" aria-labelledby="modalHenoKikuyoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalHenoKikuyoLabel">Heno de pasto kikuyo</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Forraje seco elaborado a partir de pasto kikuyo cortado en su punto óptimo, rico en fibra y moderado en proteína, ideal para dieta base de rumiantes.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Buena digestibilidad y aporte de fibra efectiva</li>
+            <li>Ayuda a mantener una rumia adecuada</li>
+            <li>Ideal para épocas de escasez de forraje fresco</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Ofrecer ad libitum o entre 3 y 6 kg por día dependiendo del tamaño del animal y disponibilidad de pasto fresco.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Guardar en un lugar ventilado y protegido de la lluvia. Evitar acumulación de humedad para prevenir hongos.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Tortas de girasol -->
+<div class="modal fade" id="modalTortasGirasol" tabindex="-1" aria-labelledby="modalTortaGirasolLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTortaGirasolLabel">Tortas de girasol</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Subproducto sólido de la extracción del aceite de girasol, rico en proteína vegetal y energía, ideal como suplemento proteico para bovinos.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Buena fuente de proteína y grasa natural</li>
+            <li>Mejora condición corporal</li>
+            <li>Favorece crecimiento y producción de leche</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Incorporar en raciones diarias entre 0.5 y 2 kg según etapa productiva y balance nutricional requerido.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Proteger del calor y humedad para evitar enranciamiento y presencia de hongos.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Harina de yuca -->
+<div class="modal fade" id="modalHarinaYuca" tabindex="-1" aria-labelledby="modalHarinaYucaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalHarinaYucaLabel">Harina de yuca</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Producto obtenido de la raíz de yuca deshidratada y molida, rica en energía y carbohidratos, utilizada como fuente energética alternativa en dietas bovinas.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Alta digestibilidad y aporte energético</li>
+            <li>Sustituye parcialmente el maíz en concentrados</li>
+            <li>Bajo contenido de fibra y proteína</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Mezclar con concentrado o raciones en cantidades de 0.5 a 2 kg/día según peso y estado productivo. No suministrar sola para evitar acidosis.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Guardar en un ambiente seco y fresco para evitar apelmazamiento. Proteger de humedad y plagas.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Suplemento Ca-P 2:1 -->
+<div class="modal fade" id="modalCaP" tabindex="-1" aria-labelledby="modalSuplementoCaPLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSuplementoCaPLabel">Suplemento Ca-P 2:1</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="info-section">
+          <h5>Descripción</h5>
+          <p>Suplemento mineral formulado con calcio y fósforo en proporción 2:1, diseñado para mantener el equilibrio mineral esencial en bovinos en crecimiento y producción.</p>
+        </div>
+        <div class="info-section">
+          <h5>Beneficios</h5>
+          <ul>
+            <li>Favorece el desarrollo óseo adecuado</li>
+            <li>Previene deficiencias de fósforo y calcio en dietas desbalanceadas</li>
+            <li>Mejora la eficiencia reproductiva y productiva</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <h5>Método de suministro</h5>
+          <p>Suministrar en saladeros de libre acceso o mezclado con el alimento. Dosis sugerida: 70–120 g por animal/día según peso y requerimiento.</p>
+        </div>
+        <div class="info-section">
+          <h5>Almacenamiento</h5>
+          <p>Mantener en sacos cerrados, en lugares secos y ventilados, evitando contacto con humedad.</p>
+        </div>
+      </div>
+      <div class="info-tecnica">
+        <i class="bi bi-info-circle"></i>
+        Esta información es de carácter general y no sustituye la asesoría de un profesional.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+
+    const insumos = [
+    { id: 'modalConcentrado', nombre: 'Concentrado balanceado', categoria: 'Suplemento Nutricional', tipo: 'suplemento', img: "img/concentrado insumo.jpg" },
+    { id: 'modalForraje', nombre: 'Forraje verde (pasto / silo)', categoria: 'Forraje Verde', tipo: 'forraje', img: "img/Pasturas insumo.jpg" },
+    { id: 'modalSales', nombre: 'Sales Minerales', categoria: 'Mineral', tipo: 'suplemento', img: "img/sales insumos.jpg" },
+    { id: 'modalMelaza', nombre: 'Melaza de caña', categoria: 'Energético', tipo: 'suplemento', img: "img/Melaza insumo.avif" },
+    { id: 'modalSuplementoProteico', nombre: 'Suplemento proteico', categoria: 'Proteína', tipo: 'suplemento', img: "img/Insumos/suplemento_proteico.png" },
+    { id: 'modalHarinaMaiz', nombre: 'Harina de maíz', categoria: 'Energético', tipo: 'grano', img: "img/Insumos/harina_maiz.png" },
+    { id: 'modalAfrecho', nombre: 'Afrecho de trigo', categoria: 'Fibra', tipo: 'subproducto', img: "img/Insumos/afrecho_trigo.png" },
+    { id: 'modalSalvado', nombre: 'Salvado de arroz', categoria: 'Fibra/Energético', tipo: 'subproducto', img: "img/Insumos/salvado_arroz.png" },
+    { id: 'modalEnsilajeMaiz', nombre: 'Ensilaje de maíz', categoria: 'Ensilaje', tipo: 'forraje', img: "img/silo insumo.jpg" },
+    { id: 'modalVitaMineral', nombre: 'Suplemento vitamínico-mineral', categoria: 'Vitaminas y Minerales', tipo: 'suplemento', img: "img/Insumos/suplemento_vitaminico.png" },
+    { id: 'modalHenoAlfalfa', nombre: 'Heno de alfalfa', categoria: 'Forraje Seco', tipo: 'heno', img: "img/Insumos/heno_alfalfa.png" },
+    { id: 'modalPastoCorte', nombre: 'Pasto de corte fresco', categoria: 'Forraje Verde', tipo: 'forraje', img: "img/Insumos/pasto_corte_fresco.png" },
+    { id: 'modalMaizTriturado', nombre: 'Maíz triturado', categoria: 'Energético', tipo: 'grano', img: "img/Insumos/maiz_triturado.png" },
+    { id: 'modalSorgo', nombre: 'Pasto ensilado de sorgo', categoria: 'Ensilaje', tipo: 'forraje', img: "img/Insumos/ensilado_sorgo.png" },
+    { id: 'modalAceite', nombre: 'Aceite de palma o girasol', categoria: 'Energético', tipo: 'suplemento', img: "img/Insumos/aceite_palma_girasol.png" },
+    { id: 'modalLevaduras', nombre: 'Levaduras nutricionales', categoria: 'Probióticos', tipo: 'suplemento', img: "img/Insumos/levaduras_nutricionales.png" },
+    { id: 'modalBloquesSal', nombre: 'Bloques de sal mineral', categoria: 'Mineral', tipo: 'bloque', img: "img/Insumos/bloques_sal_mineral.png" },
+    { id: 'modalTortasAlgodon', nombre: 'Tortas de algodón / soya', categoria: 'Proteína', tipo: 'subproducto', img: "img/Insumos/tortas_algodon_soya.png" },
+    { id: 'modalSueroLeche', nombre: 'Suero de leche', categoria: 'Lácteo', tipo: 'suplemento', img: "img/Insumos/suero_leche.png" },
+    { id: 'modalMaizHumedo', nombre: 'Maíz húmedo (grano partido)', categoria: 'Energético', tipo: 'grano', img: "img/Insumos/maiz_humedo.png" },
+    { id: 'modalSorgoDulce', nombre: 'Ensilaje de sorgo dulce', categoria: 'Ensilaje', tipo: 'forraje', img: "img/Insumos/ensilaje_sorgo_dulce.png" },
+    { id: 'modalAceiteBloque', nombre: 'Aceite de palma en bloque', categoria: 'Energético', tipo: 'bloque', img: "img/Insumos/aceite_palma_bloque.png" },
+    { id: 'modalPelletsAlfalfa', nombre: 'Pellets de alfalfa', categoria: 'Forraje Procesado', tipo: 'pellets', img: "img/Insumos/pellets_alfalfa.png" },
+    { id: 'modalUrea', nombre: 'Urea alimenticia (grado bovino)', categoria: 'Nitrógeno No Proteico', tipo: 'suplemento', img: "img/Insumos/urea_alimenticia.png" },
+    { id: 'modalMineralFosforo', nombre: 'Mineralizado con fósforo alto', categoria: 'Mineral', tipo: 'suplemento', img: "img/Insumos/mineralizado_fosforo.png" },
+    { id: 'modalPremezclaProbiotica', nombre: 'Premezcla probiótica', categoria: 'Probióticos', tipo: 'suplemento', img: "img/Insumos/premezcla_probiotica.png" },
+    { id: 'modalHenoKikuyo', nombre: 'Heno de pasto kikuyo', categoria: 'Forraje Seco', tipo: 'heno', img: "img/Insumos/heno_kikuyo.png" },
+    { id: 'modalTortasGirasol', nombre: 'Tortas de girasol', categoria: 'Proteína', tipo: 'subproducto', img: "img/Insumos/tortas_girasol.png" },
+    { id: 'modalHarinaYuca', nombre: 'Harina de yuca', categoria: 'Energético', tipo: 'grano', img: "img/Insumos/harina_yuca.png" },
+    { id: 'modalCaP', nombre: 'Suplemento Ca-P 2:1', categoria: 'Mineral', tipo: 'suplemento', img: "img/Insumos/calcio_fosforo.png" }
+];
+
+
+    const searchInputInsumos = document.getElementById('searchInputInsumos');
+    const searchResultsInsumos = document.getElementById('searchResultsInsumos');
+    const clearSearchInsumos = document.getElementById('clearSearchInsumos');
+
+    // Evento de escritura
+    searchInputInsumos.addEventListener('input', function () {
+        const query = this.value.toLowerCase().trim();
+
+        if (query.length > 0) {
+            clearSearchInsumos.style.display = 'flex';
+
+            const resultados = insumos.filter(ins => 
+                ins.nombre.toLowerCase().includes(query) ||
+                ins.categoria.toLowerCase().includes(query) ||
+                ins.tipo.toLowerCase().includes(query)
+            );
+
+            mostrarResultadosInsumos(resultados, query);
+
+        } else {
+            clearSearchInsumos.style.display = 'none';
+            searchResultsInsumos.style.display = 'none';
+        }
+    });
+
+    // Mostrar resultados
+    function mostrarResultadosInsumos(resultados, query) {
+        if (resultados.length === 0) {
+            searchResultsInsumos.innerHTML = `
+                <div class="no-results">
+                    <div class="no-results-icon">🔍</div>
+                    <p>No se encontraron insumos para "${query}"</p>
+                </div>
+            `;
+            searchResultsInsumos.style.display = 'block';
+            return;
+        }
+
+        let html = '';
+
+        resultados.forEach(ins => {
+            html += `
+                <div class="search-result-item" onclick="abrirModalInsumos('${ins.id}')">
+                    <img src="${ins.img}" alt="${ins.nombre}" class="search-result-icon">
+                    <div class="search-result-info">
+                        <div class="search-result-title">${ins.nombre}</div>
+                        <div class="search-result-category">${ins.categoria} • ${ins.tipo}</div>
+                    </div>
+                </div>
+            `;
+        });
+
+        searchResultsInsumos.innerHTML = html;
+        searchResultsInsumos.style.display = 'block';
+    }
+
+    // Abrir modal al seleccionar
+    function abrirModalInsumos(modalId) {
+        searchInputInsumos.value = '';
+        clearSearchInsumos.style.display = 'none';
+        searchResultsInsumos.style.display = 'none';
+
+        const modal = new bootstrap.Modal(document.getElementById(modalId));
+        modal.show();
+    }
+
+    // Botón de limpiar
+    clearSearchInsumos.addEventListener('click', function () {
+        searchInputInsumos.value = '';
+        clearSearchInsumos.style.display = 'none';
+        searchResultsInsumos.style.display = 'none';
+        searchInputInsumos.focus();
+    });
+
+    // Cerrar al hacer clic fuera
+    document.addEventListener('click', function (e) {
+        if (
+            !e.target.closest('.search-wrapper') &&
+            !e.target.closest('.search-results')
+        ) {
+            searchResultsInsumos.style.display = 'none';
+        }
+    });
+
+       // 🔗 CONFIGURA TU ENLACE AQUÍ
+  const APK_URL = "https://drive.google.com/file/d/1AzI0q8QNbPIYP10eewEgUaiu184At9aA/view?usp=drive_link";
+  
+  // Actualizar botón de descarga
+  document.getElementById('btn-download-apk').href = APK_URL;
+  
+  // Generar QR dinámicamente
+  const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(APK_URL)}`;
+  document.getElementById('qr-code-img').src = qrApiUrl;
+</script>
+
+</body>
+</html>

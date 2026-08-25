@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoviGestf</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/contenidoPrincipal.css">
+
+    <script src="js/Fecha.js"></script>
+</head>
+<body>
+  <header>
+
+ <nav class="navbar navbar-expand-lg ">
+  <div class="container-fluid ">
+
+    <a class="navbar-brand" >
+      <img src="img/LogoAgrocontrol.png" alt="Bootstrap" width="100" height="100">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Vacas
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="Jersey.html">Jersey</a></li>
+            <li><hr class="dropdown-divider" ></li>
+            <li><a class="dropdown-item" href="Girolando.html">Girolando</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="Gyr.html">Gyr</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="simmental.html">Simmental</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="Medicamentos.html">Medicamentos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="insumos.html">Insumos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="enfermedades.html">Enfermedades</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="Alertas y recordatorios.html" >Recordatorios </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="control.html" > Control </a>
+        </li>
+        
+        <li class="nav-item">
+              <a class="nav-link" href="Costos.html">Costos</a>
+            </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="Perfilusuario.html" > Perfil </a>
+        </li>
+
+      </ul>
+
+       <!-- 📱 BOTÓN DESCARGAR APP (Alineado a la derecha) -->
+      <div class="ms-auto">
+        <button class="btn-descargar-app" data-bs-toggle="modal" data-bs-target="#modalQR">
+          <span class="download-icon">📱</span>
+          <span class="download-text">Descargar App</span>
+        </button>
+      </div>
+      
+    </div>
+  </div>
+ </nav>
+  </header>
+
+<main class="mt-4">
+<div class="container">
+ 
+<section class="hero-banner">
+  <div class="carousel-container">
+    <img src="img/licensed-image.jpeg" class="carousel-image active" alt="Ganado en pastoreo">
+    <img src="img/photo-1451372116829-ba19e28465fc.avif" class="carousel-image"
+      alt="Vacas en un granero">
+    <img src="img/photo-1552639629-90f75f8cdfba.avif" class="carousel-image" alt="Vaca pastando">
+    <img src="img/photo-1620123357390-86c161acbb7e.avif" class="carousel-image" alt="Retrato de vaca">
+    <img src="img/photo-1653273269687-b50a21df1889.avif" class="carousel-image" alt="Ganado en campo">
+    <img src="img/photo-1655932651548-8163fe685d6c.avif" class="carousel-image"
+      alt="Vaca bebiendo agua">
+  </div>
+
+  <div class="banner-overlay">
+    <h1 id="saludo-dinamico">¡Buenas Tardes!</h1>
+    <h2>Gestión Inteligente para tu Ganado Bovino</h2>
+    <p>Usa este panel de control para obtener acceso rápido a tareas y estado actual de la finca.</p>
+  </div>
+</section>
+
+<section class="stats-cards-grid mt-4">
+  <div class="row g-4 justify-content-center">
+
+    <!-- VACAS REGISTRADAS -->
+    <div class="col-lg-4 col-md-6 col-sm-12">
+      <div class="card stat-card vacas-reg">
+        <div class="card-icon">🐄</div>
+        <h3>Vacas Registradas</h3>
+        <h2 id="dato-vacas" class="display-4">...</h2>
+        <span class="stat-detail">Total de animales activos</span>
+      </div>
+    </div>
+
+    <!-- PRÓXIMO RECORDATORIO -->
+    <div class="col-lg-4 col-md-6 col-sm-12">
+      <div class="card stat-card proximo-evento">
+        <div class="card-icon">📅</div>
+        <h3>Próximo Recordatorio</h3>
+        <p id="proximo-recordatorio-titulo" class="stat-title">...</p>
+        <span class="stat-detail" id="proximo-recordatorio-fecha">
+          Cargando...
+        </span>
+      </div>
+    </div>
+
+    <!-- ACCESOS RÁPIDOS -->
+    <div class="col-lg-4 col-md-12 col-sm-12">
+      <div class="card stat-card accesos-rapidos">
+        <div class="card-icon">⚡</div>
+        <h3>Accesos Rápidos</h3>
+        <div class="access-grid">
+          <a href="control.html" class="access-btn">
+            <span class="access-icon">➕</span>
+            <span class="access-text">Registrar Vacas</span>
+          </a>
+          <a href="Medicamentos.html" class="access-btn">
+            <span class="access-icon">💊</span>
+            <span class="access-text">Medicamentos</span>
+          </a>
+          <a href="enfermedades.html" class="access-btn">
+            <span class="access-icon">🏥</span>
+            <span class="access-text">Enfermedades</span>
+          </a>
+          <a href="Alertas y recordatorios.html" class="access-btn">
+            <span class="access-icon">🔔</span>
+            <span class="access-text">Recordatorios</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- MODAL QR CODE -->
+<div class="modal fade" id="modalQR" tabindex="-1" aria-labelledby="modalQRLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-qr">
+      <div class="modal-header border-0">
+        <h5 class="modal-title w-100 text-center" id="modalQRLabel">
+          📱 Descarga la App BoviGestf
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center p-4">
+        <p class="mb-4">Escanea el código QR con tu dispositivo móvil</p>
+        
+        <!-- 👇 AQUÍ VA TU CÓDIGO QR -->
+        <div class="qr-container">
+          <img id="qr-code-img" src="" alt="QR Code" class="qr-image">
+        </div>
+
+        <div class="download-info mt-4">
+          <div class="info-badge">
+            <span class="badge-icon">🤖</span>
+            <span class="badge-text">Android APK</span>
+          </div>
+          <p class="text-muted small mt-3 mb-0">
+            O descarga directamente desde tu móvil:
+          </p>
+          <!-- BOTÓN DE DESCARGA DIRECTA -->
+          <a id="btn-download-apk" href="#" class="btn btn-download-direct mt-2">
+            <span>⬇️</span> Descargar APK
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+  <script>
+        const images = document.querySelectorAll(".carousel-image");
+        let current = 0;
+
+        function changeImage() {
+            images[current].classList.remove("active");
+            current = (current + 1) % images.length;
+            images[current].classList.add("active");
+        }
+
+        setInterval(changeImage, 3500);
+
+        
+   // 🔗 CONFIGURA TU ENLACE AQUÍ
+  const APK_URL = "https://drive.google.com/file/d/1AzI0q8QNbPIYP10eewEgUaiu184At9aA/view?usp=drive_link";
+  
+  // Actualizar botón de descarga
+  document.getElementById('btn-download-apk').href = APK_URL;
+  
+  // Generar QR dinámicamente
+  const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(APK_URL)}`;
+  document.getElementById('qr-code-img').src = qrApiUrl;
+
+    </script>
+
+
+    <!-- 🟢 SCRIPT DE ESTADÍSTICAS -->
+  <script type="module" src="js/contenidoPrincipal.js"></script>
+  
+</body>
+</html>
